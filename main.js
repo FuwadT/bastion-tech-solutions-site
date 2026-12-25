@@ -88,34 +88,91 @@ document.addEventListener("DOMContentLoaded", () => {
     pill.addEventListener("click", () => {
       const idx = Number(pill.dataset.capIdx || 0);
       if (hSection && window.innerWidth > 1024) {
+        const sectionTop = hSection.getBoundingClientRect().top + window.scrollY;
         const totalScrollable = Math.max(1, hSection.offsetHeight - window.innerHeight);
-        const targetY = hSection.offsetTop + (idx / 3) * totalScrollable;
-        window.scrollTo({ top: targetY, behavior: "smooth" });
+        const targetY = Math.max(0, sectionTop + (idx / 3) * totalScrollable + 2);
+        window.scrollTo({ top: targetY, behavior: reducedMotion ? "auto" : "smooth" });
+      } else {
+        const panels = hSection?.querySelectorAll(".cap-panel");
+        if (panels && panels[idx]) {
+          const y = panels[idx].getBoundingClientRect().top + window.scrollY - 88;
+          window.scrollTo({ top: Math.max(0, y), behavior: reducedMotion ? "auto" : "smooth" });
+        }
       }
     });
   });
 
-  // 3. Liquid Glass Menu Overlay (click-outside, Escape, scroll lock, label toggle)
+  // 3. Liquid Glass Menu Overlay & Unified Smooth Anchor Navigation
   const menuBtn = document.getElementById("menu-toggle");
   const menuCaption = document.getElementById("menu-caption");
   const navOverlay = document.getElementById("nav-overlay");
+  let menuIsOpen = false;
+
+  const setMenuOpen = (isOpen) => {
+    menuIsOpen = Boolean(isOpen);
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", String(menuIsOpen));
+    if (navOverlay) {
+      navOverlay.classList.toggle("open", menuIsOpen);
+      navOverlay.setAttribute("aria-hidden", String(!menuIsOpen));
+    }
+    if (menuCaption) menuCaption.textContent = menuIsOpen ? "CLOSE" : "MENU";
+  };
+
   if (menuBtn && navOverlay) {
-    const setMenuOpen = (isOpen) => {
-      menuBtn.setAttribute("aria-expanded", String(isOpen));
-      navOverlay.classList.toggle("open", isOpen);
-      document.body.classList.toggle("menu-open", isOpen);
-      if (menuCaption) menuCaption.textContent = isOpen ? "CLOSE" : "MENU";
-    };
-    menuBtn.addEventListener("click", () => {
-      const open = menuBtn.getAttribute("aria-expanded") === "true";
-      setMenuOpen(!open);
+    navOverlay.setAttribute("aria-hidden", "true");
+    menuBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setMenuOpen(!menuIsOpen);
     });
     navOverlay.addEventListener("click", (e) => {
       if (e.target === navOverlay) setMenuOpen(false);
     });
-    navOverlay.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenuOpen(false)));
+    // Prevent background page scroll only when wheeling directly on the overlay backdrop
+    navOverlay.addEventListener(
+      "wheel",
+      (e) => {
+        if (menuIsOpen && e.target === navOverlay) e.preventDefault();
+      },
+      { passive: false }
+    );
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape" && menuIsOpen) setMenuOpen(false);
+    });
+  }
+
+  // Smooth, repeatable anchor scroll for ALL in-page #links (Menu Overlay + Topbar + Hero CTAs)
+  function scrollToHash(hash) {
+    if (!hash || hash === "#") return false;
+    if (hash === "#top") {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+      if (history.replaceState) history.replaceState(null, "", "#top");
+      return true;
+    }
+    const targetEl = document.querySelector(hash);
+    if (!targetEl) return false;
+    const offset = hash === "#capabilities" ? 0 : 76;
+    const targetY = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - offset);
+    window.scrollTo({ top: targetY, behavior: reducedMotion ? "auto" : "smooth" });
+    if (history.replaceState) history.replaceState(null, "", hash);
+    return true;
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const href = link.getAttribute("href");
+      if (!href || href === "#") return;
+      if (href === "#top" || document.querySelector(href)) {
+        e.preventDefault();
+        if (menuIsOpen) setMenuOpen(false);
+        requestAnimationFrame(() => scrollToHash(href));
+      }
+    });
+  });
+
+  if (navOverlay) {
+    navOverlay.querySelectorAll('a:not([href^="#"])').forEach((a) => {
+      a.addEventListener("click", () => setMenuOpen(false));
     });
   }
 

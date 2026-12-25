@@ -443,6 +443,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .nav-overlay-inner {
   width: 100%;
   max-width: 1080px;
+  max-height: calc(100vh - 7rem);
+  overflow-y: auto;
   margin: 0 auto;
   padding: clamp(1.75rem, 4vw, 3.25rem);
   border-radius: 22px;
@@ -532,8 +534,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .nav-overlay-meta a:hover { color: var(--accent-hover); }
 
-body.menu-open {
-  overflow: hidden;
+section[id] {
+  scroll-margin-top: 80px;
 }
 
 /* ==========================================================================
