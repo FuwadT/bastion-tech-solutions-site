@@ -53,7 +53,6 @@
           <li><a href="#services">Capabilities</a></li>
           <li><a href="#govcon">NCR &amp; GovCon</a></li>
           <li><a href="#leadership">Leadership</a></li>
-          <li><a href="#agents">Agent API</a></li>
           <li><a href="#contact" class="nav-cta">Teaming &amp; Contact</a></li>
         </ul>
       </nav>
@@ -333,53 +332,11 @@
       </div>
     </section>
 
-    <!-- STAGE 05: Three.js Mouse-Rippling 3D Zero-Trust Wave Terrain + AI Agent Interoperability -->
-    <section id="agents" class="section section-dark">
-      <canvas id="wave-canvas" aria-hidden="true"></canvas>
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="eyebrow">Stage 05 &bull; AI Agent Interoperability</p>
-          <h2>Machine-Readable Endpoints Over Zero-Trust Wave Architecture</h2>
-          <p>Procurement bots, prime capture systems, and AI coding agents (AGY, Claude Code, Codex) can query our structured federal contracting metadata directly:</p>
-        </div>
-
-        <div class="card-grid" style="margin-bottom:1.75rem;">
-          <article class="card tilt-card reveal" style="--delay:0ms">
-            <h3><code>/llms.txt</code></h3>
-            <p>Token-efficient Markdown profile of Bastion's capabilities, NAICS/PSC codes, clearances, and teaming terms.</p>
-            <a href="llms.txt">Inspect llms.txt &rarr;</a>
-          </article>
-          <article class="card tilt-card reveal" style="--delay:80ms">
-            <h3><code>/agent-manifest.json</code></h3>
-            <p>Structured JSON schema containing entity identifiers, payment rails, leadership KMP roles, and API endpoints.</p>
-            <a href="agent-manifest.json">Inspect agent-manifest.json &rarr;</a>
-          </article>
-          <article class="card tilt-card reveal" style="--delay:160ms">
-            <h3><code>Capability Statement</code></h3>
-            <p>Download print-ready 1-page Federal PDF or machine-readable Markdown version for instant bid ingestion.</p>
-            <a href="assets/capability-statement.pdf" download>1-Page PDF</a> &bull; <a href="docs/Bastion_Capability_Statement.md">Markdown &rarr;</a>
-          </article>
-        </div>
-
-        <div class="terminal-shell reveal" style="--delay:100ms">
-          <div class="terminal-bar">
-            <div class="agent-tabs" role="tablist" aria-label="Machine-Readable Endpoint Preview">
-              <button class="agent-tab-btn active" type="button" data-endpoint="agent-manifest.json">agent-manifest.json</button>
-              <button class="agent-tab-btn" type="button" data-endpoint="llms.txt">llms.txt</button>
-              <button class="agent-tab-btn" type="button" data-endpoint="docs/Bastion_Capability_Statement.md">Capability Statement (.md)</button>
-            </div>
-            <button id="copy-agent-preview" class="copy-btn" type="button">Copy Payload</button>
-          </div>
-          <pre id="agent-preview" class="code-preview mono">Loading structured manifest...</pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- STAGE 06: Comms Uplink Contact & Teaming -->
-    <section id="contact" class="section">
+    <!-- STAGE 05: Comms Uplink Contact & Teaming -->
+    <section id="contact" class="section section-alt">
       <div class="container form-grid">
         <div class="reveal">
-          <p class="eyebrow">Stage 06 &bull; Comms Uplink &amp; Teaming</p>
+          <p class="eyebrow">Stage 05 &bull; Comms Uplink &amp; Teaming</p>
           <h2 style="margin:0 0 0.75rem; color:#FFFFFF; font-size:2.1rem;">Partner With Bastion Tech Solutions LLC</h2>
           <p style="color:var(--ink-300);">Reach our founding partners directly for federal RFQs, GPC micro-purchase quotes, Sources Sought responses, or cleared prime subcontracting across DC, Maryland, and Virginia. Response SLA: <strong style="color:#FFFFFF;">within 1 business day</strong>.</p>
           <ul class="contact-list">
@@ -429,8 +386,7 @@
       <button class="stage-dot" type="button" data-jump="#services" aria-label="Stage 2: Matrix"></button>
       <button class="stage-dot" type="button" data-jump="#govcon" aria-label="Stage 3: NCR Radar"></button>
       <button class="stage-dot" type="button" data-jump="#leadership" aria-label="Stage 4: KMP Tetrahedron"></button>
-      <button class="stage-dot" type="button" data-jump="#agents" aria-label="Stage 5: Zero-Trust Wave"></button>
-      <button class="stage-dot" type="button" data-jump="#contact" aria-label="Stage 6: Comms Uplink"></button>
+      <button class="stage-dot" type="button" data-jump="#contact" aria-label="Stage 5: Comms Uplink"></button>
     </div>
     <span id="stage-hud-label" class="stage-label">01 // GEODESIC SHIELD</span>
     <button id="hud-warp-btn" class="stage-warp-btn" type="button">WARP</button>

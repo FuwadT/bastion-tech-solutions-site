@@ -312,52 +312,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 10. Smooth Cross-Fading AI Agent Endpoint Previewer
-  const previewBox = document.getElementById("agent-preview");
-  const copyPreviewBtn = document.getElementById("copy-agent-preview");
-  const tabButtons = document.querySelectorAll(".agent-tab-btn");
-  let currentPreviewText = "";
-
-  async function loadEndpoint(url, animate = true) {
-    if (!previewBox) return;
-    if (animate) previewBox.classList.add("fading");
-    try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const text = await res.text();
-      currentPreviewText = text;
-      setTimeout(() => {
-        previewBox.textContent = text;
-        previewBox.classList.remove("fading");
-      }, animate ? 160 : 0);
-    } catch {
-      previewBox.textContent = `Open ${url} over HTTP(S) to inspect the live machine-readable endpoint.`;
-      previewBox.classList.remove("fading");
-    }
-  }
-  if (tabButtons.length && previewBox) {
-    tabButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        tabButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        loadEndpoint(btn.dataset.endpoint, true);
-      });
-    });
-    loadEndpoint(tabButtons[0].dataset.endpoint, false);
-  }
-  if (copyPreviewBtn) {
-    copyPreviewBtn.addEventListener("click", async () => {
-      if (!currentPreviewText) return;
-      try {
-        await navigator.clipboard.writeText(currentPreviewText);
-        showToast("Copied active agent endpoint payload");
-      } catch {
-        showToast("Copy unavailable");
-      }
-    });
-  }
-
-  // 11. Contact Form Handler
+  // 10. Contact Form Handler
   const form = document.getElementById("contact-form");
   const status = document.getElementById("form-status");
   if (form && status) {

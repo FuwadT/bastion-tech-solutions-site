@@ -2,14 +2,13 @@
  * Bastion Tech Solutions LLC — Next-Gen Multi-Scene Three.js WebGL Architecture (v4)
  *
  * 1. #stage-canvas (Fixed Persistent Scroll-Choreographed 3D Stage):
- *    - 1,050 morphing 3D particles smoothly interpolating across 6 distinct mathematical formations
+ *    - 1,050 morphing 3D particles smoothly interpolating across 5 distinct mathematical formations
  *      as the user scrolls through the site:
  *        Stage 0 (#top)       : Geodesic Defense Shield Sphere & Starfield
  *        Stage 1 (#services)  : 3D Architectural Hex-Lattice Matrix
  *        Stage 2 (#govcon)    : Double-Helix Federal Compliance Strand
  *        Stage 3 (#leadership): Cleared KMP Command Tetrahedron (interactive founder focus!)
- *        Stage 4 (#agents)    : Zero-Trust Neural Vortex Ring
- *        Stage 5 (#contact)   : Comms Uplink Beacon Array
+ *        Stage 4 (#contact)   : Comms Uplink Beacon Array
  *    - Central morphing geodesic wireframe core + 3 gyroscopic orbital rings + 4 clearance beacons
  *    - Click/Warp radial 3D shockwave impulse + smooth camera choreography + mouse parallax
  *
@@ -22,10 +21,6 @@
  *    - Tilted 3D holographic radar disc, sweeping luminous beam, 3D glowing beacons for
  *      Pentagon/NoVA, Washington D.C. Federal Core, and Fort Meade/MD Cyber Corridor,
  *      plus animated parabolic 3D dispatch arcs with live data packets
- *
- * 4. #wave-canvas (Interactive 3D Zero-Trust Cyber-Wave Terrain in #agents):
- *    - Real-time undulating cobalt wireframe + gold vertex matrix with localized mouse-ripple waves
- *      and rising vertical telemetry light-columns
  *
  * Performance & Accessibility:
  * - Respects prefers-reduced-motion (renders single crisp frame, no RAF loop)
@@ -152,9 +147,9 @@ function initGlobalStage() {
     beacons.push({ pivot, speed: 0.26 + i * 0.08 });
   }
 
-  // 1,050 Morphing Particles across 6 mathematical formations
+  // 1,050 Morphing Particles across 5 mathematical formations
   const COUNT = 1050;
-  const formations = Array.from({ length: 6 }, () => new Float32Array(COUNT * 3));
+  const formations = Array.from({ length: 5 }, () => new Float32Array(COUNT * 3));
   const currentPos = new Float32Array(COUNT * 3);
   const colors = new Float32Array(COUNT * 3);
 
@@ -221,19 +216,12 @@ function initGlobalStage() {
     formations[3][i3 + 1] = vA.y + (vB.y - vA.y) * frac + Math.cos(i * 2.7) * jitter;
     formations[3][i3 + 2] = vA.z + (vB.z - vA.z) * frac + Math.sin(i * 4.3) * jitter;
 
-    // Stage 4: Zero-Trust Neural Vortex Ring (AI Agent Interoperability)
-    const spiral = t * Math.PI * 14;
-    const ringR = 2.5 + t * 5.8;
-    formations[4][i3] = Math.cos(spiral) * ringR;
-    formations[4][i3 + 1] = Math.sin(spiral * 0.5) * 1.9;
-    formations[4][i3 + 2] = Math.sin(spiral) * ringR * 0.72 - 1.5;
-
-    // Stage 5: Comms Uplink Beacon Sphere (Contact)
+    // Stage 4: Comms Uplink Beacon Sphere (Contact)
     const shell = i % 3;
-    const r5 = 2.0 + shell * 1.55;
-    formations[5][i3] = r5 * Math.sin(phi0) * Math.cos(theta0);
-    formations[5][i3 + 1] = r5 * Math.cos(phi0);
-    formations[5][i3 + 2] = r5 * Math.sin(phi0) * Math.sin(theta0);
+    const r4 = 2.0 + shell * 1.55;
+    formations[4][i3] = r4 * Math.sin(phi0) * Math.cos(theta0);
+    formations[4][i3 + 1] = r4 * Math.cos(phi0);
+    formations[4][i3 + 2] = r4 * Math.sin(phi0) * Math.sin(theta0);
 
     // Initialize current positions to Stage 0
     currentPos[i3] = formations[0][i3];
@@ -278,11 +266,10 @@ function initGlobalStage() {
     { name: "02 // TOPOLOGY MATRIX", camX: -0.9, camY: 1.25, camZ: 11.2, coreX: -3.2, coreScale: 0.72, color: 0x38bdf8 },
     { name: "03 // COMPLIANCE HELIX", camX: 0.85, camY: 0.15, camZ: 10.6, coreX: 3.1, coreScale: 0.76, color: 0xf0b446 },
     { name: "04 // KMP TETRAHEDRON", camX: 0.0, camY: 0.65, camZ: 9.8, coreX: 0.0, coreScale: 0.84, color: 0x60a5fa },
-    { name: "05 // ZERO-TRUST VORTEX", camX: 0.45, camY: 0.9, camZ: 11.5, coreX: -2.8, coreScale: 0.65, color: 0x38bdf8 },
-    { name: "06 // COMMS UPLINK", camX: -0.35, camY: 0.2, camZ: 9.6, coreX: 2.6, coreScale: 0.82, color: 0xf0b446 },
+    { name: "05 // COMMS UPLINK", camX: -0.35, camY: 0.2, camZ: 9.6, coreX: 2.6, coreScale: 0.82, color: 0xf0b446 },
   ];
 
-  const sectionIds = ["top", "services", "govcon", "leadership", "agents", "contact"];
+  const sectionIds = ["top", "services", "govcon", "leadership", "contact"];
   let activeStage = 0;
   let lastBroadcastStage = -1;
   let warpEnergy = 0;
@@ -835,121 +822,6 @@ function initDmvRadarScene() {
   animate();
 }
 
-/* ==========================================================================
-   SCENE 4: 3D ZERO-TRUST CYBER-WAVE TERRAIN + DATA BEAMS (#wave-canvas)
-   ========================================================================== */
-function initWaveScene() {
-  const canvas = document.getElementById("wave-canvas");
-  if (!canvas) return;
-
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  } catch {
-    return;
-  }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-  const isVisible = createVisibilityTracker(canvas);
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 80);
-  camera.position.set(0, 4.3, 9.8);
-  camera.lookAt(0, -0.4, 0);
-
-  const planeGeo = new THREE.PlaneGeometry(26, 15, 52, 30);
-  planeGeo.rotateX(-Math.PI / 2.25);
-
-  const posAttr = planeGeo.attributes.position;
-  const baseY = new Float32Array(posAttr.count);
-  for (let i = 0; i < posAttr.count; i++) baseY[i] = posAttr.getY(i);
-
-  const mesh = new THREE.Mesh(
-    planeGeo,
-    new THREE.MeshBasicMaterial({ color: 0x2563eb, wireframe: true, transparent: true, opacity: 0.26 })
-  );
-  mesh.position.y = -1.2;
-  scene.add(mesh);
-
-  const pts = new THREE.Points(
-    planeGeo,
-    new THREE.PointsMaterial({
-      color: 0xfcd34d,
-      size: 0.16,
-      map: glowSprite,
-      alphaTest: 0.01,
-      transparent: true,
-      opacity: 0.9,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    })
-  );
-  pts.position.y = -1.2;
-  scene.add(pts);
-
-  // Rising vertical telemetry data pillars
-  const pillars = [];
-  for (let i = 0; i < 14; i++) {
-    const h = 1.6 + (i % 4) * 0.9;
-    const p = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.014, 0.014, h, 6),
-      new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? 0xfcd34d : 0x38bdf8, transparent: true, opacity: 0.42 })
-    );
-    p.position.set((i - 6.5) * 1.65, -0.4 + (i % 3) * 0.4, -2.5 + (i % 5) * 1.1);
-    scene.add(p);
-    pillars.push({ mesh: p, baseY: p.position.y, speed: 0.9 + (i % 4) * 0.35 });
-  }
-
-  function resize() {
-    const parent = canvas.parentElement;
-    if (!parent) return;
-    const w = parent.clientWidth || window.innerWidth;
-    const h = parent.clientHeight || 560;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  }
-  resize();
-  window.addEventListener("resize", resize);
-
-  let mouseX = 0;
-  let mouseZ = 0;
-  window.addEventListener(
-    "mousemove",
-    (e) => {
-      mouseX = (e.clientX / window.innerWidth - 0.5) * 12;
-      mouseZ = (e.clientY / window.innerHeight - 0.5) * 7;
-    },
-    { passive: true }
-  );
-
-  const clock = new THREE.Clock();
-  function animate() {
-    if (!reducedMotion) requestAnimationFrame(animate);
-    if (!isVisible()) return;
-
-    const t = clock.getElapsedTime();
-    for (let i = 0; i < posAttr.count; i++) {
-      const x = posAttr.getX(i);
-      const z = posAttr.getZ(i);
-      const dist = Math.hypot(x - mouseX, z - mouseZ);
-      const ripple = Math.exp(-dist * 0.32) * Math.sin(dist * 1.6 - t * 4.2) * 0.65;
-      const wave = Math.sin(x * 0.4 + t * 1.15) * 0.42 + Math.cos(z * 0.48 + t * 0.88) * 0.34 + ripple;
-      posAttr.setY(i, baseY[i] + wave);
-    }
-    posAttr.needsUpdate = true;
-
-    pillars.forEach((p, idx) => {
-      p.mesh.position.y = p.baseY + Math.sin(t * p.speed + idx) * 0.55;
-    });
-
-    camera.position.x += (mouseX * 0.16 - camera.position.x) * 0.04;
-    camera.lookAt(0, -0.45, 0);
-    renderer.render(scene, camera);
-  }
-  animate();
-}
-
 initGlobalStage();
 initCapabilityHologram();
 initDmvRadarScene();
-initWaveScene();
