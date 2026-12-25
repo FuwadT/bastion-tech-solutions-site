@@ -112,6 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
     menuIsOpen = Boolean(isOpen);
     if (menuBtn) menuBtn.setAttribute("aria-expanded", String(menuIsOpen));
     if (navOverlay) {
+      if (menuIsOpen) navOverlay.scrollTop = 0;
       navOverlay.classList.toggle("open", menuIsOpen);
       navOverlay.setAttribute("aria-hidden", String(!menuIsOpen));
     }
