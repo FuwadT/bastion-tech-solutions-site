@@ -18,8 +18,11 @@ document.addEventListener("DOMContentLoaded", () => {
     preloader.classList.add("done");
   }
 
-  // 2. Right-edge Phosphor Scroll Rail + Watermark Parallax + Horizontal Capability Scrub
+  // 2. Right-edge Phosphor Scroll Rail + Liquid Glass Navbar Frost + Scroll-Spy + Horizontal Scrub
   const railFill = document.getElementById("scroll-rail-fill");
+  const topbar = document.getElementById("glass-topbar");
+  const topNavLinks = Array.from(document.querySelectorAll(".topbar-nav a[href^='#']"));
+  const spySections = Array.from(document.querySelectorAll("main section[id]"));
   const watermarks = Array.from(document.querySelectorAll(".watermark[data-parallax]"));
   const hSection = document.querySelector(".hscroll-section");
   const hTrack = document.getElementById("hscroll-track");
@@ -39,6 +42,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     if (railFill) {
       railFill.style.height = `${Math.min(100, (sy / docH) * 100)}%`;
+    }
+    if (topbar) {
+      topbar.classList.toggle("scrolled", sy > 24);
+    }
+    if (topNavLinks.length && spySections.length) {
+      let currentId = "";
+      for (const sec of spySections) {
+        if (sec.getBoundingClientRect().top <= 160) currentId = sec.id;
+      }
+      topNavLinks.forEach((a) => {
+        a.classList.toggle("active-link", a.getAttribute("href") === `#${currentId}`);
+      });
     }
 
     if (!reducedMotion) {
@@ -80,22 +95,27 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 3. Full-Screen Terminal Menu Overlay
+  // 3. Liquid Glass Menu Overlay (click-outside, Escape, scroll lock, label toggle)
   const menuBtn = document.getElementById("menu-toggle");
+  const menuCaption = document.getElementById("menu-caption");
   const navOverlay = document.getElementById("nav-overlay");
   if (menuBtn && navOverlay) {
-    const closeMenu = () => {
-      menuBtn.setAttribute("aria-expanded", "false");
-      navOverlay.classList.remove("open");
+    const setMenuOpen = (isOpen) => {
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      navOverlay.classList.toggle("open", isOpen);
+      document.body.classList.toggle("menu-open", isOpen);
+      if (menuCaption) menuCaption.textContent = isOpen ? "CLOSE" : "MENU";
     };
     menuBtn.addEventListener("click", () => {
       const open = menuBtn.getAttribute("aria-expanded") === "true";
-      menuBtn.setAttribute("aria-expanded", String(!open));
-      navOverlay.classList.toggle("open", !open);
+      setMenuOpen(!open);
     });
-    navOverlay.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+    navOverlay.addEventListener("click", (e) => {
+      if (e.target === navOverlay) setMenuOpen(false);
+    });
+    navOverlay.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenuOpen(false)));
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeMenu();
+      if (e.key === "Escape") setMenuOpen(false);
     });
   }
 
