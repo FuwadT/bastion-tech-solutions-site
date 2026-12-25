@@ -55,8 +55,9 @@ function latLonToVec3(lat, lon, r) {
 }
 
 function generateGlobeTextures() {
-  const W = 2048;
-  const H = 1024;
+  const isMobile = window.innerWidth < 768;
+  const W = isMobile ? 1024 : 2048;
+  const H = isMobile ? 512 : 1024;
 
   const albedoC = document.createElement("canvas");
   const bumpC = document.createElement("canvas");
@@ -169,6 +170,25 @@ function generateGlobeTextures() {
   };
 }
 
+function mountFallbackGlobe() {
+  document.body.classList.add("no-webgl");
+  if (document.getElementById("globe-fallback")) return;
+  const el = document.createElement("div");
+  el.id = "globe-fallback";
+  el.className = "globe-fallback";
+  el.setAttribute("aria-hidden", "true");
+  el.innerHTML = `<svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="165" stroke="#39ff88" stroke-opacity="0.35" stroke-width="1.5"/>
+    <ellipse cx="200" cy="200" rx="165" ry="60" stroke="#39ff88" stroke-opacity="0.22" stroke-width="1"/>
+    <ellipse cx="200" cy="200" rx="75" ry="165" stroke="#39ff88" stroke-opacity="0.22" stroke-width="1"/>
+    <line x1="35" y1="200" x2="365" y2="200" stroke="#39ff88" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="200" y1="35" x2="200" y2="365" stroke="#39ff88" stroke-opacity="0.18" stroke-width="1"/>
+    <circle cx="152" cy="148" r="6" fill="#39ff88" fill-opacity="0.9"/>
+    <circle cx="152" cy="148" r="16" stroke="#39ff88" stroke-opacity="0.45" stroke-width="1.5"/>
+  </svg>`;
+  document.body.prepend(el);
+}
+
 function initCyberGlobe() {
   const canvas = document.getElementById("stage-canvas");
   if (!canvas) return;
@@ -182,6 +202,7 @@ function initCyberGlobe() {
       powerPreference: "high-performance",
     });
   } catch {
+    mountFallbackGlobe();
     return;
   }
 
