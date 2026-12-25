@@ -1,94 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Services | Bastion Tech Solutions LLC</title>
-  <meta name="description" content="Managed IT Services (MSP), cloud &amp; network engineering, cybersecurity &amp; CMMC Level 1 readiness, and DMV on-site hardware refresh from Bastion Tech Solutions LLC." />
-  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Service Specification | Bastion Tech Solutions LLC</title>
+  <meta name="description" content="Managed IT Services (NAICS 541513), Cloud &amp; Network Engineering (541512), Cybersecurity &amp; CMMC Level 1 (541519), and DMV Field Hardware Ops (811210)." />
+  <meta name="theme-color" content="#d07033" />
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <canvas id="stage-canvas" aria-hidden="true"></canvas>
-  <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand-link" href="index.html">
-        <img src="assets/logo-mark.svg" alt="" width="38" height="38" />
-        <span><span class="brand-main">BASTION</span><span class="brand-sub">Tech Solutions LLC</span></span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-      <nav aria-label="Primary Navigation">
-        <ul class="nav-list" id="primary-nav">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="services.html" aria-current="page">Services</a></li>
-          <li><a href="govcon.html">GovCon &amp; Clearances</a></li>
-          <li><a href="leadership.html">Leadership</a></li>
-          <li><a href="contact.html" class="nav-cta">Teaming &amp; Contact</a></li>
-        </ul>
-      </nav>
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+  <canvas id="stage-canvas" aria-hidden="true"></canvas>
+  <div class="scroll-rail" aria-hidden="true"><div id="scroll-rail-fill" class="scroll-rail-fill"></div></div>
+
+  <div class="corner-frame">
+    <a class="corner-mark corner-tl" href="index.html" aria-label="Bastion Tech Solutions Home">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+        <path d="M7 5H19L24 10V14L20 16L25 18V23L20 27H7V5Z" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 11H18M12 16H17M12 21H19" stroke="#d07033" stroke-width="2"/>
+      </svg>
+    </a>
+    <button id="menu-toggle" class="corner-mark corner-tr" type="button" aria-expanded="false" aria-controls="nav-overlay" aria-label="Toggle Navigation Menu">
+      <span class="menu-lines"><span></span><span></span></span>
+      <span class="menu-caption">MENU</span>
+    </button>
+  </div>
+
+  <nav id="nav-overlay" class="nav-overlay" aria-label="Site Navigation">
+    <div class="nav-overlay-inner">
+      <ul class="nav-overlay-links">
+        <li><a href="index.html"><span>01</span>Overview</a></li>
+        <li><a href="services.html"><span>02</span>Service Specification</a></li>
+        <li><a href="govcon.html"><span>03</span>GovCon Credentials</a></li>
+        <li><a href="contact.html"><span>04</span>Contact &amp; Teaming</a></li>
+      </ul>
+      <div class="nav-overlay-meta">
+        <h4>Bastion Tech Solutions LLC</h4>
+        <p>Northern Virginia (National Capital Region) &bull; Primary NAICS 541513</p>
+        <p><a href="mailto:contracts@bastiontechsolutions.com">contracts@bastiontechsolutions.com</a></p>
+      </div>
     </div>
-  </header>
+  </nav>
 
   <main id="main-content">
     <section class="page-banner">
-      <div class="container">
+      <div class="wrap">
+        <span class="eyebrow">Service Specification</span>
         <h1>Federal IT &amp; Managed Services</h1>
-        <p>Full-lifecycle IT operations, cloud engineering, cybersecurity compliance, and commercial hardware/software support aligned to federal NAICS and PSC classifications.</p>
+        <p>Full-lifecycle managed IT operations, cloud engineering, cybersecurity compliance, and DMV on-site hardware fulfillment aligned to federal NAICS and PSC classifications.</p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container card-grid">
-        <article class="card">
-          <span class="badge mono">NAICS 541513 | PSC DD01, DE01</span>
+    <section class="section-pad">
+      <div class="wrap sub-grid">
+        <article class="sub-card">
+          <span class="eyebrow">NAICS 541513 &bull; PSC DD01, DE01, DF01</span>
           <h3>Managed IT Operations &amp; Service Desk</h3>
           <ul>
             <li>24/7 infrastructure monitoring, alerting, and proactive remediation</li>
-            <li>Tier 1–3 service desk support for federal offices and remote teams</li>
+            <li>Tier 1–3 service desk support for federal offices and hybrid teams</li>
             <li>Windows, Linux, and macOS endpoint lifecycle &amp; patch management</li>
             <li>Identity &amp; Access Management (IAM), MFA, and Zero Trust hygiene</li>
           </ul>
         </article>
-        <article class="card">
-          <span class="badge mono">NAICS 541512, 541511 | PSC DA01, DH01</span>
-          <h3>Systems Design, Cloud &amp; Automation</h3>
+        <article class="sub-card">
+          <span class="eyebrow">NAICS 541512 &bull; PSC DA01, DC01, DH01</span>
+          <h3>Cloud Architecture &amp; Network Systems</h3>
           <ul>
-            <li>Hybrid &amp; public cloud architecture, migration, and cost optimization</li>
-            <li>Containerization (Docker/Kubernetes/KVM) and Infrastructure as Code</li>
-            <li>Automated monitoring, reporting, and secure operational workflows</li>
-            <li>Disaster recovery, encrypted backup orchestration, and SLA testing</li>
+            <li>Hybrid AWS, Azure, and M365 GCC administration and migration</li>
+            <li>Containerization (Docker / KVM) and Infrastructure as Code</li>
+            <li>Enterprise routing, switching, firewall segmentation, and VPN</li>
+            <li>Encrypted backup orchestration and tested disaster recovery</li>
           </ul>
         </article>
-        <article class="card">
-          <span class="badge mono">NAICS 541519 | PSC DJ01, DJ10</span>
+        <article class="sub-card">
+          <span class="eyebrow">NAICS 541519 &bull; PSC DJ01, DJ10, DA10</span>
           <h3>Cybersecurity &amp; Compliance Readiness</h3>
           <ul>
-            <li>Continuous vulnerability scanning, remediation, and CIS/STIG hardening</li>
+            <li>Continuous vulnerability scanning and CIS / DISA STIG hardening</li>
             <li>Endpoint Detection &amp; Response (EDR) and centralized log monitoring</li>
             <li>FAR 52.204-21 (CMMC Level 1) &amp; NIST SP 800-171 readiness support</li>
             <li>OPSEC-aligned security documentation, SSPs, and POA&amp;M tracking</li>
           </ul>
         </article>
-        <article class="card">
-          <span class="badge mono">NAICS 811210, 541519 | PSC 7A21, 7B20, 7B22</span>
-          <h3>IT Hardware/Software Fulfillment &amp; Repair</h3>
+        <article class="sub-card">
+          <span class="eyebrow">NAICS 811210 &bull; PSC 7A21, 7B20, 7B22</span>
+          <h3>DMV Hardware Refresh &amp; COTS Fulfillment</h3>
           <ul>
-            <li>Rapid COTS workstation, server, firewall, and peripheral procurement</li>
-            <li>Strict Section 889 supply-chain compliance screening on all quotes</li>
-            <li>Government Purchase Card (GPC) micro-purchase fulfillment (&le; $10K)</li>
-            <li>Hardware imaging, deployment, and lifecycle break-fix maintenance</li>
+            <li>Rapid workstation, server, firewall, and component procurement</li>
+            <li>Strict Section 889 and TAA supply-chain compliance screening</li>
+            <li>Government Purchase Card (GPC) micro-purchase execution (&le; $10K)</li>
+            <li>On-site imaging, deployment, and lifecycle break-fix across DC, MD &amp; VA</li>
           </ul>
         </article>
+      </div>
+      <div class="wrap" style="margin-top:3rem;">
+        <div class="cta-row">
+          <a class="btn-bracket btn-bracket-accent" href="contact.html"><span class="b-inner">Request Quote</span></a>
+          <span class="cta-or">or</span>
+          <a class="btn-bracket" href="govcon.html"><span class="b-inner">Inspect GovCon Data</span></a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div><strong>Bastion Tech Solutions LLC</strong> &bull; Northern Virginia (National Capital Region)</div>
-      <div><a href="govcon.html">GovCon Profile</a> &bull; <a href="contact.html">Request a Quote</a></div>
+    <div class="wrap footer-bottom mono" style="margin-top:0; border-top:0; padding-top:0;">
+      <span>Bastion Tech Solutions LLC &bull; Northern Virginia (NCR) &bull; Primary NAICS 541513</span>
+      <span><a href="index.html" style="color:var(--text-soft);">Overview</a> &bull; <a href="govcon.html" style="color:var(--text-soft);">GovCon Profile</a></span>
     </div>
   </footer>
   <script src="main.js" defer></script>

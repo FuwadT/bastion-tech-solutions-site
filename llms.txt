@@ -1,41 +1,33 @@
 # Bastion Tech Solutions LLC
 
-> AI-accelerated Managed Service Provider (MSP), cybersecurity, cloud engineering, and cleared on-site hardware operations firm serving federal, defense, intelligence, state, and local agencies across the Washington, D.C. Metropolitan Area (DMV: Washington, D.C., Maryland, and Virginia) and nationwide.
+> Virginia Small Business Managed Service Provider (MSP) delivering Managed IT Services, Cloud & Network Engineering, Cybersecurity & CMMC Level 1 Readiness, and Cleared DMV On-Site Hardware Operations for Federal, Defense, and State/Local Agencies.
 
-## Entity & Procurement Identifiers
-- **Legal Name:** Bastion Tech Solutions LLC
-- **Jurisdiction:** Commonwealth of Virginia
-- **Website:** https://bastiontechsolutions.com
-- **Business Size:** Small Business (For-Profit LLC, $34M SBA threshold)
-- **UEI:** [INSERT_UEI]
-- **CAGE Code:** [INSERT_CAGE]
-- **Primary NAICS:** 541513 (Computer Facilities Management Services)
-- **Secondary NAICS:** 541512 (Computer Systems Design Services), 541519 (Other Computer Related Services / ITVAR), 811210 (Electronic and Precision Equipment Repair and Maintenance)
-- **Core PSCs:** DD01, DE01, DJ01, DJ10, DA01, DC01, DF01, DH01, 7A21, 7B20, 7B22
-- **Federal Payment Systems:** SAM.gov EFT, DoD PIEE / WAWF, Treasury IPP, Government Purchase Card (GPC Level 2/3, Tax Exempt)
+## Corporate & Federal Identifiers
+- **Legal Entity:** Bastion Tech Solutions LLC (Commonwealth of Virginia)
+- **Business Size:** Small Business ($34M SBA Size Standard)
+- **SAM.gov UEI:** Pending SAM.gov Issuance
+- **CAGE Code:** Pending CAGE Assignment
+- **Primary NAICS:** `541513` (Computer Facilities Management Services — MSP)
+- **Secondary NAICS:** `541512` (Systems Design), `541519` (Cybersecurity & ITVAR), `811210` (Hardware Repair & Maintenance)
+- **Core PSCs:** `DD01, DE01, DF01, DA01, DC01, DH01, DJ01, DJ10, 7A21, 7B20, 7B22`
+- **Service Region:** Washington, D.C., Northern Virginia, Suburban Maryland (DMV / NCR) & Nationwide
+- **Payment Rails:** SAM.gov EFT, DoD PIEE / WAWF, Treasury IPP, Government Purchase Card (GPC — Level 2/3, Tax Exempt)
 - **State & Subcontract Portals:** Virginia eVA, Maryland eMMA, DC OCP, SBA SubNet
 
-## Core Services
-- **Managed IT Services (MSP):** 24/7 monitoring, patch management, Tier 1–3 service desk augmentation, Zero Trust endpoint hardening.
-- **Cloud & Network Engineering:** Microsoft 365, Azure, AWS, Linux/hybrid infrastructure, LAN/WAN switching/routing, VPN architecture.
-- **Cybersecurity & Software Support:** Vulnerability management, CIS/STIG hardening, FAR 52.204-21 / CMMC Level 1 & NIST SP 800-171 alignment, workflow automation, SOP engineering.
-- **On-Site Hardware Refresh & Field Ops:** Rapid DMV-wide hardware replacement, component/motherboard swaps, Section 889-vetted fulfillment, workstation imaging, and cleared field dispatch.
+## Security & Clearance Posture
+- **Personnel Clearances:** 100% U.S. citizen technical principals holding active individual clearances spanning Public Trust through Top Secret/SCI.
+- **Corporate Governance:** Key Management Personnel roles (SMO, FSO, ITPSO) pre-structured under **32 CFR Part 117 (NISPOM)** for streamlined **DD Form 254 Facility Clearance (FCL) sponsorship** upon prime subcontract award.
+- **Compliance Frameworks:** FAR 52.204-21 (CMMC Level 1 — 17 controls), NIST SP 800-171 alignment, Section 889 (FAR 52.204-25) & TAA hardware vetting, Zero-CUI public web & AI policy.
 
-## Founding Team & Clearance Coverage
-- **Fuwad Tufail** — Managing Partner & Senior Management Official (SMO) | Clearance: Secret
-- **Nhan Ngyugen** — Founding Partner & Insider Threat Program Senior Official (ITPSO) | Clearance: Top Secret
-- **Ehson Ahmsa** — Founding Partner & Facility Security Officer (FSO) | Clearance: Top Secret / SCI
-- **Husam Tufail** — Founding Partner & Operations / Finance Lead | Clearance: Public Trust
+## Core Capabilities
+1. **Managed IT Operations (541513):** 24/7 endpoint monitoring, automated patching, Tier 1–3 service desk, Zero Trust IAM/MFA.
+2. **Cloud & Network Engineering (541512):** AWS, Azure, M365 GCC, Linux/Windows server administration, LAN/WAN routing, encrypted DR.
+3. **Cybersecurity & Compliance (541519):** CIS/DISA STIG hardening, EDR deployment, CMMC Level 1 / NIST SP 800-171 remediation.
+4. **DMV Hardware Refresh & Field Ops (811210):** Same/next-day on-site workstation/server refresh, imaging, break-fix, and Section 889-vetted COTS fulfillment.
 
-## Teaming & Security Posture
-- 100% U.S. citizen founding team.
-- Personnel hold active individual federal clearances from Public Trust through TS/SCI and are available immediately for unclassified/Public Trust prime work and subcontracting with DD Form 254 Facility Clearance (FCL) sponsorship under 32 CFR Part 117 (NISPOM).
-- Strictly compliant with FAR 52.204-25 (Section 889) and Zero-CUI AI data governance.
-
-## Contact & Endpoints
-- Contracts & Federal RFQs: contracts@bastiontechsolutions.com
-- Prime Teaming & Capture: capture@bastiontechsolutions.com
-- Billing & GPC Orders: billing@bastiontechsolutions.com
-- 1-Page Capability Statement (PDF): /assets/capability-statement.pdf
-- Capability Statement (Markdown): /docs/Bastion_Capability_Statement.md
-- Structured Agent Manifest (JSON): /agent-manifest.json
+## Direct Corporate Contacts
+- **Contracts & RFQs:** contracts@bastiontechsolutions.com
+- **Prime Teaming:** capture@bastiontechsolutions.com
+- **Billing & GPC:** billing@bastiontechsolutions.com
+- **Capability Statement (PDF):** assets/capability-statement.pdf
+- **Machine-Readable Manifest:** agent-manifest.json

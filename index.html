@@ -1,20 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bastion Tech Solutions LLC | AI-Accelerated Federal IT &amp; Managed Services (DMV)</title>
-  <meta name="description" content="Bastion Tech Solutions LLC delivers agile Managed IT Services (MSP), cloud &amp; network engineering, cybersecurity compliance, and cleared on-site hardware operations for federal, defense, and DMV agencies." />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bastion Tech Solutions LLC | Federal Managed IT &amp; Cleared Technical Operations</title>
+  <meta name="description" content="Bastion Tech Solutions LLC delivers Managed IT Services (MSP), cloud &amp; network engineering, cybersecurity compliance, and DMV on-site hardware operations for federal agencies and prime contractors." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://bastiontechsolutions.com/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Bastion Tech Solutions LLC | Federal IT &amp; Managed Services (DMV)" />
-  <meta property="og:description" content="Virginia Small Business MSP led by four cleared U.S. citizen founding partners delivering 24/7 managed IT, cloud engineering, CMMC Level 1 readiness, and DMV field hardware operations." />
+  <meta property="og:title" content="Bastion Tech Solutions LLC | Federal IT &amp; Managed Services" />
+  <meta property="og:description" content="Virginia Small Business MSP (NAICS 541513) delivering 24/7 managed IT, cloud engineering, CMMC Level 1 readiness, and DMV hardware operations." />
   <meta property="og:url" content="https://bastiontechsolutions.com/" />
   <meta property="og:image" content="https://bastiontechsolutions.com/assets/og-card.svg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Bastion Tech Solutions LLC | Federal IT &amp; Managed Services (DMV)" />
-  <meta name="twitter:description" content="Mission-ready Managed IT, Cloud, Cybersecurity &amp; Cleared DMV Hardware Operations — Virginia Small Business (NAICS 541513)." />
+  <meta name="theme-color" content="#d07033" />
   <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
   <link rel="alternate" type="text/plain" title="LLM Context" href="llms.txt" />
   <link rel="alternate" type="application/json" title="Agent Manifest" href="agent-manifest.json" />
@@ -26,408 +24,535 @@
     "name": "Bastion Tech Solutions LLC",
     "url": "https://bastiontechsolutions.com",
     "email": "contracts@bastiontechsolutions.com",
-    "description": "AI-accelerated Government Contracting Managed Service Provider (MSP) serving federal civilian, defense, intelligence, state, and local agencies in the Washington, D.C. Metropolitan Area (DMV).",
-    "areaServed": ["Washington, D.C.", "Virginia", "Maryland"],
-    "knowsAbout": [
-      "Managed IT Services (MSP)",
-      "Cloud Architecture and Migration",
-      "Enterprise Network Engineering",
-      "Cybersecurity and CMMC Level 1 / NIST SP 800-171 Alignment",
-      "Software and Application Support",
-      "Cleared On-Site Hardware Refresh and Field Operations"
-    ]
+    "description": "Virginia Small Business Managed Service Provider (MSP) serving federal civilian, defense, state, and local agencies across Washington, D.C., Maryland, and Virginia.",
+    "areaServed": ["Washington, D.C.", "Virginia", "Maryland"]
   }
   </script>
 </head>
 <body>
-  <!-- Persistent Scroll-Choreographed 3D WebGL Stage -->
-  <canvas id="stage-canvas" aria-hidden="true"></canvas>
-
-  <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand-link" href="index.html" aria-label="Bastion Tech Solutions LLC Home">
-        <img src="assets/logo-mark.svg" alt="" width="40" height="40" />
-        <span>
-          <span class="brand-main">BASTION</span>
-          <span class="brand-sub">Tech Solutions LLC</span>
-        </span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-      <nav aria-label="Primary Navigation">
-        <ul class="nav-list" id="primary-nav">
-          <li><a href="#top" class="active-link">Home</a></li>
-          <li><a href="#services">Capabilities</a></li>
-          <li><a href="#govcon">NCR &amp; GovCon</a></li>
-          <li><a href="#leadership">Leadership</a></li>
-          <li><a href="#contact" class="nav-cta">Teaming &amp; Contact</a></li>
-        </ul>
-      </nav>
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-box">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+        <path d="M7 5H19L24 10V14L20 16L25 18V23L20 27H7V5Z" stroke="#ababab" stroke-width="2"/>
+        <path d="M12 11H18M12 16H17M12 21H19" stroke="#d07033" stroke-width="2"/>
+      </svg>
     </div>
-  </header>
+    <span id="preloader-pct" class="preloader-pct">0%</span>
+  </div>
+
+  <!-- Background Architectural Grid & Persistent Three.js Circuit Sphere -->
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+  <canvas id="stage-canvas" aria-hidden="true"></canvas>
+
+  <!-- Right-edge 4px Copper Scroll Progress Rail -->
+  <div class="scroll-rail" aria-hidden="true"><div id="scroll-rail-fill" class="scroll-rail-fill"></div></div>
+
+  <!-- Four-Corner Architectural HUD Frame -->
+  <div class="corner-frame">
+    <a class="corner-mark corner-tl" href="#top" aria-label="Bastion Tech Solutions Home">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+        <path d="M7 5H19L24 10V14L20 16L25 18V23L20 27H7V5Z" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 11H18M12 16H17M12 21H19" stroke="#d07033" stroke-width="2"/>
+      </svg>
+    </a>
+    <button id="menu-toggle" class="corner-mark corner-tr" type="button" aria-expanded="false" aria-controls="nav-overlay" aria-label="Toggle Navigation Menu">
+      <span class="menu-lines"><span></span><span></span></span>
+      <span class="menu-caption">MENU</span>
+    </button>
+    <div class="corner-mark corner-bl" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+        <path d="M7 5H19L24 10V14L20 16L25 18V23L20 27H7V5Z" stroke="currentColor" stroke-width="1.8"/>
+      </svg>
+    </div>
+    <div class="corner-mark corner-br" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+        <path d="M7 5H19L24 10V14L20 16L25 18V23L20 27H7V5Z" stroke="currentColor" stroke-width="1.8"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Full-Screen Architectural Menu Overlay -->
+  <nav id="nav-overlay" class="nav-overlay" aria-label="Site Navigation">
+    <div class="nav-overlay-inner">
+      <ul class="nav-overlay-links">
+        <li><a href="#top"><span>01</span>Overview</a></li>
+        <li><a href="#who-we-serve"><span>02</span>Who We Serve</a></li>
+        <li><a href="#capabilities"><span>03</span>What We Deliver</a></li>
+        <li><a href="#process"><span>04</span>Engagement Process</a></li>
+        <li><a href="#govcon"><span>05</span>GovCon Credentials</a></li>
+        <li><a href="#security"><span>06</span>Security &amp; Compliance</a></li>
+        <li><a href="#contact"><span>07</span>Contact &amp; Teaming</a></li>
+      </ul>
+      <div class="nav-overlay-meta">
+        <h4>Bastion Tech Solutions LLC</h4>
+        <p>Virginia Small Business MSP ($34M SBA Standard) serving federal civilian, defense, and DMV prime contractors.</p>
+        <p class="mono" style="margin:1.25rem 0;">
+          Primary NAICS: 541513<br />
+          Secondary: 541512, 541519, 811210<br />
+          Region: DC &bull; MD &bull; Northern VA
+        </p>
+        <p><a href="mailto:contracts@bastiontechsolutions.com">contracts@bastiontechsolutions.com</a></p>
+        <p style="margin-top:1.25rem;">
+          <a class="btn-bracket btn-bracket-accent" href="assets/capability-statement.pdf" download><span class="b-inner">Capability Statement (PDF)</span></a>
+        </p>
+      </div>
+    </div>
+  </nav>
 
   <main id="main-content">
-    <!-- STAGE 01: Three.js 3D Tactical Geodesic Shield Hero -->
+    <!-- SECTION 1: HERO -->
     <section id="top" class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="hud-bar mono">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span id="hud-decode" data-text="NCR 38.90° N • DMV FEDERAL IT • ZERO-CUI • SEC-889">NCR 38.90° N • DMV FEDERAL IT • ZERO-CUI • SEC-889</span>
+      <div class="wrap">
+        <div class="hero-col">
+          <span class="eyebrow">Bastion Tech Solutions LLC</span>
+          <h1>Mission-ready IT for agencies with real operational complexity</h1>
+          <p id="hero-ticker" class="hero-ticker">MANAGED IT SERVICES</p>
+          <div class="cta-row">
+            <a class="btn-bracket btn-bracket-accent" href="#contact"><span class="b-inner">Request Quote or Teaming</span></a>
+            <span class="cta-or">or</span>
+            <a class="btn-bracket" href="assets/capability-statement.pdf" download><span class="b-inner">Download Capability PDF</span></a>
           </div>
-          <h1>Mission-Ready Managed IT &amp; <span class="accent-gradient">Cleared Technical Operations</span> at Startup Velocity.</h1>
-          <p class="hero-lead">
-            <strong>Bastion Tech Solutions LLC</strong> is a Virginia Small Business Managed Service Provider (MSP) engineered for federal civilian agencies, defense commands, and DMV prime contractors. Four cleared founding partners deliver cloud, networking, cybersecurity, and rapid on-site hardware execution—without Beltway overhead.
-          </p>
-          <div class="btn-group">
-            <a class="btn btn-primary btn-magnetic" href="assets/capability-statement.pdf" download>Download Capability Statement (PDF)</a>
-            <a class="btn btn-secondary btn-magnetic" href="#govcon">Inspect GovCon Credentials</a>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 5L8 10L13 5" stroke="currentColor" stroke-width="1.5"/></svg>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-top:-8px;"><path d="M3 5L8 10L13 5" stroke="currentColor" stroke-width="1.5"/></svg>
+      </div>
+    </section>
+
+    <!-- SECTION 2: WHO WE SERVE -->
+    <section id="who-we-serve" class="section-pad">
+      <div class="watermark" data-parallax="0.12" aria-hidden="true">
+        FEDERAL<br /><span class="wm-copper">OPERATIONS</span>
+      </div>
+      <div class="wrap section-content">
+        <div class="editorial-head reveal">
+          <span class="eyebrow">Who We Serve</span>
+          <h2>Public-sector programs where operations cannot stall on slow IT</h2>
+          <p>Federal civilian offices, defense commands, and DMV prime contractors rely on us when infrastructure, cybersecurity hygiene, or on-site hardware refresh needs direct senior execution without layers of Beltway overhead.</p>
+        </div>
+
+        <ol class="numbered-list">
+          <li class="reveal"><span class="num-idx">01</span><span>Endpoints and servers fall behind on patches because no single team owns 24/7 remediation.</span></li>
+          <li class="reveal"><span class="num-idx">02</span><span>Large integrators layer account managers and junior handoffs over critical technical work.</span></li>
+          <li class="reveal"><span class="num-idx">03</span><span>Physical workstation refreshes and break-fix dispatches across DC, MD, and Northern VA wait weeks for cleared personnel.</span></li>
+          <li class="reveal"><span class="num-idx">04</span><span>FAR 52.204-21, CMMC Level 1, and Section 889 compliance documentation trails real infrastructure state.</span></li>
+          <li class="reveal"><span class="num-idx">05</span><span>GPC micro-purchase quotes and simplified RFQs take days when buyers need compliant pricing in hours.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECTION 3: WHAT WE DELIVER (HORIZONTAL SCROLL-SCRUBBED SHOWCASE) -->
+    <section id="capabilities" class="hscroll-section">
+      <div class="hscroll-sticky">
+        <div id="cap-watermark" class="watermark" aria-hidden="true">
+          MANAGED<br /><span class="wm-copper">SYSTEMS</span>
+        </div>
+
+        <div class="wrap section-content hscroll-top">
+          <div>
+            <span class="eyebrow">What We Deliver</span>
+            <h2>IT systems shaped around how federal missions run</h2>
+            <p>Four aligned NAICS service lines spanning 24/7 managed operations, cloud &amp; network engineering, cybersecurity hardening, and DMV field hardware support.</p>
           </div>
-          <div class="trust-inline" role="list" aria-label="Key Differentiators">
-            <span role="listitem"><span class="trust-dot"></span><strong>100% U.S. Citizen</strong> Founding Team</span>
-            <span role="listitem"><span class="trust-dot"></span><strong>Clearances:</strong> Public Trust through TS/SCI</span>
-            <span role="listitem"><span class="trust-dot"></span><strong>DMV Dispatch:</strong> DC, MD &amp; Northern VA</span>
+          <div class="hscroll-controls" role="tablist" aria-label="Jump to Capability">
+            <button class="hscroll-pill active" type="button" data-cap-idx="0">01 MSP</button>
+            <button class="hscroll-pill" type="button" data-cap-idx="1">02 CLOUD</button>
+            <button class="hscroll-pill" type="button" data-cap-idx="2">03 CYBER</button>
+            <button class="hscroll-pill" type="button" data-cap-idx="3">04 DMV OPS</button>
           </div>
         </div>
 
-        <aside class="hero-card tilt-card" aria-label="Federal Contracting Snapshot">
-          <div class="hero-card-head">
-            <h2>Federal Snapshot</h2>
-            <span class="status-pill">GPC Accepted</span>
+        <div class="hscroll-viewport section-content">
+          <div id="hscroll-track" class="hscroll-track">
+            <article class="cap-panel">
+              <span class="eyebrow">NAICS 541513 &bull; PRIMARY</span>
+              <h3>Managed IT Operations</h3>
+              <p>Proactive 24/7 endpoint monitoring, automated vulnerability patching, Tier 1–3 service desk augmentation, and Zero Trust workstation management across Windows, Linux, and hybrid estates.</p>
+              <div class="cap-meta">
+                <span><strong>PSC</strong> DD01, DE01, DF01</span>
+                <span><strong>SLA</strong> 15-min P1 Response</span>
+              </div>
+              <a class="btn-bracket" href="services.html"><span class="b-inner">Inspect Service Spec</span></a>
+            </article>
+
+            <article class="cap-panel">
+              <span class="eyebrow">NAICS 541512 &bull; SYSTEMS BACKBONE</span>
+              <h3>Cloud &amp; Network Engineering</h3>
+              <p>Hybrid AWS, Microsoft Azure / M365 GCC, and Linux infrastructure administration, LAN/WAN routing &amp; firewall segmentation, container orchestration, and tested encrypted disaster recovery.</p>
+              <div class="cap-meta">
+                <span><strong>PSC</strong> DA01, DC01, DH01</span>
+                <span><strong>DELIVERY</strong> IaC &amp; Zero-Downtime</span>
+              </div>
+              <a class="btn-bracket" href="services.html"><span class="b-inner">Inspect Service Spec</span></a>
+            </article>
+
+            <article class="cap-panel">
+              <span class="eyebrow">NAICS 541519 &bull; HARDENING FIRST</span>
+              <h3>Cybersecurity &amp; Compliance</h3>
+              <p>CIS and DISA STIG workstation baselining, EDR deployment, FAR 52.204-21 / CMMC Level 1 audit readiness, NIST SP 800-171 gap remediation, and Zero-CUI operational automation.</p>
+              <div class="cap-meta">
+                <span><strong>PSC</strong> DJ01, DJ10, DA10</span>
+                <span><strong>POSTURE</strong> 17-Control Ready</span>
+              </div>
+              <a class="btn-bracket" href="services.html"><span class="b-inner">Inspect Service Spec</span></a>
+            </article>
+
+            <article class="cap-panel">
+              <span class="eyebrow">NAICS 811210 &bull; NATIONAL CAPITAL REGION</span>
+              <h3>DMV Hardware Refresh &amp; Field Ops</h3>
+              <p>Rapid on-site workstation, server, and component refresh, bulk imaging, lifecycle break-fix, and Section 889 &amp; TAA-screened COTS fulfillment across Washington, D.C., Maryland, and Northern Virginia.</p>
+              <div class="cap-meta">
+                <span><strong>PSC</strong> 7B20, 7B22, 7A21</span>
+                <span><strong>DISPATCH</strong> Same / Next-Day DMV</span>
+              </div>
+              <a class="btn-bracket" href="services.html"><span class="b-inner">Inspect Service Spec</span></a>
+            </article>
           </div>
-          <dl class="kv-list">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SECTORS & COVERAGE -->
+    <section id="sectors" class="section-pad">
+      <div class="wrap section-content">
+        <div class="editorial-head reveal">
+          <span class="eyebrow">Operational Sectors</span>
+          <h2>Environments with real compliance and uptime stakes</h2>
+          <p>Five public-sector operating theaters across the Washington, D.C. Metropolitan Area and nationwide where responsive small-business execution outperforms legacy bureaucracy.</p>
+        </div>
+
+        <div class="sector-grid reveal">
+          <div class="sector-item">
+            <span class="num-idx">01</span>
+            <h3>Federal Civilian</h3>
+            <p>GSA, Treasury, HHS, and VA offices requiring reliable MSP operations, M365 administration, and IPP-ready invoicing.</p>
+          </div>
+          <div class="sector-item">
+            <span class="num-idx">02</span>
+            <h3>Defense &amp; DoD Support</h3>
+            <p>Northern Virginia and Fort Meade corridors supporting STIG-hardened systems, PIEE/WAWF ordering, and Section 889 compliance.</p>
+          </div>
+          <div class="sector-item">
+            <span class="num-idx">03</span>
+            <h3>DMV Prime Subcontracting</h3>
+            <p>Responsive Virginia Small Business workshare partner supplying cleared technical surge engineers with zero ramp lag.</p>
+          </div>
+          <div class="sector-item">
+            <span class="num-idx">04</span>
+            <h3>State &amp; Local DMV</h3>
+            <p>Direct procurement coverage across Virginia eVA, Maryland eMMA, and Washington, D.C. OCP IT solicitations.</p>
+          </div>
+          <div class="sector-item">
+            <span class="num-idx">05</span>
+            <h3>On-Site Hardware Ops</h3>
+            <p>Physical rack, workstation, and peripheral deployments executed directly by cleared U.S. citizen engineers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ENGAGEMENT PROCESS -->
+    <section id="process" class="section-pad">
+      <div class="wrap section-content">
+        <div class="editorial-head reveal">
+          <span class="eyebrow">Process</span>
+          <h2>From solicitation to operational delivery</h2>
+          <p>Direct technical accountability from initial scope review through production handoff—no account-manager telephone game.</p>
+        </div>
+
+        <div class="process-grid reveal">
+          <div class="process-step">
+            <span class="num-idx">01</span>
+            <h3>Scope &amp; Rapid Quote</h3>
+            <p>Review statement of work, NAICS/PSC alignment, and Section 889 hardware screening to deliver transparent Firm-Fixed-Price quotes.</p>
+            <span class="step-sla">&lt; 24 HOURS</span>
+          </div>
+          <div class="process-step">
+            <span class="num-idx">02</span>
+            <h3>Frictionless Ordering</h3>
+            <p>Award via Government Purchase Card (&le; $10K), Simplified Acquisition RFQ (&le; $250K), or prime subcontractor task order.</p>
+            <span class="step-sla">GPC / SAP / SUBCONTRACT</span>
+          </div>
+          <div class="process-step">
+            <span class="num-idx">03</span>
+            <h3>Direct Senior Execution</h3>
+            <p>Cleared U.S. citizen technical principals engineer, harden, deploy, and verify every deliverable directly on schedule.</p>
+            <span class="step-sla">ZERO JUNIOR HANDOFFS</span>
+          </div>
+          <div class="process-step">
+            <span class="num-idx">04</span>
+            <h3>Audit-Ready Closeout</h3>
+            <p>Continuous monitoring reports, CMMC/NIST evidence artifacts, and compliant WAWF, IPP, or Level 2/3 GPC invoicing.</p>
+            <span class="step-sla">100% TRACEABLE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: GOVCON CREDENTIALS & ACQUISITION BANDS -->
+    <section id="govcon" class="section-pad">
+      <div class="watermark" data-parallax="-0.1" aria-hidden="true">
+        GOVCON<br /><span class="wm-copper">CREDENTIALS</span>
+      </div>
+      <div class="wrap section-content">
+        <div class="editorial-head reveal">
+          <span class="eyebrow">GovCon Credentials</span>
+          <h2>Structured for direct federal and prime procurement</h2>
+          <p>Clean entity classifications, SBA Small Business status ($34M threshold), and multiple zero-friction federal payment rails.</p>
+        </div>
+
+        <div class="split-grid reveal">
+          <dl class="spec-list">
             <div>
               <dt>Legal Entity</dt>
-              <dd>Bastion Tech Solutions LLC (VA)</dd>
-            </div>
-            <div>
-              <dt>Business Size</dt>
-              <dd>Small Business ($34M SBA)</dd>
+              <dd><strong>Bastion Tech Solutions LLC</strong> <span>Virginia LLC &bull; Small Business</span></dd>
             </div>
             <div>
               <dt>SAM.gov UEI</dt>
-              <dd class="mono" style="color:var(--gold-300);">Pending SAM.gov Issuance</dd>
+              <dd class="mono">Pending SAM.gov Issuance</dd>
             </div>
             <div>
               <dt>CAGE Code</dt>
-              <dd class="mono" style="color:var(--gold-300);">Pending CAGE Assignment</dd>
+              <dd class="mono">Pending CAGE Assignment</dd>
             </div>
             <div>
               <dt>Primary NAICS</dt>
-              <dd class="mono">541513 <button class="copy-btn" type="button" data-copy="541513" aria-label="Copy Primary NAICS">Copy</button></dd>
+              <dd class="mono"><span>541513 &mdash; Computer Facilities Management</span><button class="copy-inline" type="button" data-copy="541513">COPY</button></dd>
             </div>
             <div>
               <dt>Secondary NAICS</dt>
               <dd class="mono">541512, 541519, 811210</dd>
             </div>
             <div>
-              <dt>Payment Rails</dt>
-              <dd>SAM EFT &bull; PIEE/WAWF &bull; IPP &bull; GPC</dd>
+              <dt>Core PSCs</dt>
+              <dd class="mono">DD01, DE01, DA01, DC01, DF01, DH01, DJ01, DJ10, 7A21, 7B20, 7B22</dd>
+            </div>
+            <div>
+              <dt>Payment &amp; Portals</dt>
+              <dd>SAM EFT &bull; DoD PIEE / WAWF &bull; Treasury IPP &bull; GPC (L2/L3) &bull; VA eVA &bull; MD eMMA &bull; DC OCP</dd>
+            </div>
+            <div>
+              <dt>OEM Ecosystem</dt>
+              <dd>AWS &bull; Azure / M365 GCC &bull; Linux &bull; Dell &bull; HPE &bull; Cisco &bull; Palo Alto (Section 889 Vetted)</dd>
             </div>
           </dl>
-        </aside>
-      </div>
-    </section>
 
-    <!-- Operational Readiness Metrics Ribbon -->
-    <section class="metrics-strip" aria-label="Operational Readiness Metrics">
-      <div class="container metrics-grid">
-        <div class="metric-item reveal" style="--delay:0ms">
-          <span class="metric-val mono">4</span>
-          <span class="metric-lbl">Cleared Founding Partners</span>
-        </div>
-        <div class="metric-item reveal" style="--delay:70ms">
-          <span class="metric-val mono">24/7</span>
-          <span class="metric-lbl">Managed IT &amp; Monitoring</span>
-        </div>
-        <div class="metric-item reveal" style="--delay:140ms">
-          <span class="metric-val mono">&le; $10K</span>
-          <span class="metric-lbl">Instant GPC Micro-Purchase</span>
-        </div>
-        <div class="metric-item reveal" style="--delay:210ms">
-          <span class="metric-val mono">&lt; 24h</span>
-          <span class="metric-lbl">Capture &amp; Quote Turnaround</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- STAGE 02: Interactive 3D Capability Hologram Explorer + Tilt Cards -->
-    <section id="services" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="eyebrow">Core Capabilities</p>
-          <h2>Mission Architecture &amp; Federal Service Catalog</h2>
-          <p>Switch across our four NAICS domains to inspect interactive architecture models, SLAs, federal PSC alignment, and acquisition paths. <a href="services.html">Full service specification &rarr;</a></p>
-        </div>
-
-        <div class="explorer-shell reveal" style="--delay:50ms">
-          <div class="explorer-tabs" role="tablist" aria-label="Service Domains">
-            <button class="exp-tab active" type="button" data-service="msp">01. Managed IT (541513)</button>
-            <button class="exp-tab" type="button" data-service="cloud">02. Cloud &amp; Network (541512)</button>
-            <button class="exp-tab" type="button" data-service="cyber">03. Cyber &amp; AI Ops (541519)</button>
-            <button class="exp-tab" type="button" data-service="hardware">04. DMV Field Hardware (811210)</button>
+          <div>
+            <div class="band-card">
+              <span class="eyebrow" style="margin-bottom:0.35rem;">Path 01 &bull; Instant Ordering</span>
+              <div class="band-val">&le; $10,000 GPC</div>
+              <p>Government Purchase Card micro-purchases for IT hardware, renewals, and rapid technical tasks. Level 2/3 card data enabled, tax exempt, FOB Destination.</p>
+            </div>
+            <div class="band-card">
+              <span class="eyebrow" style="margin-bottom:0.35rem;">Path 02 &bull; Simplified Acquisition</span>
+              <div class="band-val">&le; $250,000 SAP</div>
+              <p>Fast Firm-Fixed-Price RFQ responses via SAM.gov, DoD PIEE Solicitation Module, VA eVA, MD eMMA, and DC OCP.</p>
+            </div>
+            <div class="band-card" style="margin-bottom:1.75rem;">
+              <span class="eyebrow" style="margin-bottom:0.35rem;">Path 03 &bull; Prime Subcontracting</span>
+              <div class="band-val">DMV Workshare &amp; DD 254</div>
+              <p>Small-business teaming partner with cleared U.S. citizen engineers and turnkey 32 CFR Part 117 KMP readiness for DCSA FCL sponsorship.</p>
+            </div>
+            <a class="btn-bracket btn-bracket-accent" href="assets/capability-statement.pdf" download><span class="b-inner">Download 1-Page Capability PDF</span></a>
           </div>
-          <div class="explorer-layout">
-            <div class="hologram-box">
-              <canvas id="capability-canvas" aria-hidden="true"></canvas>
-              <div class="hologram-caption mono">
-                <span id="holo-model-label">MODEL // MSP TORUS-SHIELD</span>
-                <span>DRAG TO ORBIT</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: SECURITY & CLEARANCE POSTURE (NO PERSONAL NAMES) -->
+    <section id="security" class="section-pad">
+      <div class="wrap section-content">
+        <div class="editorial-head reveal">
+          <span class="eyebrow">Security</span>
+          <h2>Practical controls. Clear boundaries.</h2>
+          <p>Engineering discipline scoped to federal security standards—zero compliance theatre, zero exaggerated claims.</p>
+        </div>
+
+        <div class="security-cols reveal">
+          <div>
+            <h3>What We Enforce</h3>
+            <div class="sec-item">
+              <strong>Cleared U.S. Citizen Technical Team</strong>
+              <p>100% U.S. citizen technical principals holding active individual federal clearances spanning Public Trust through Top Secret/SCI.</p>
+            </div>
+            <div class="sec-item">
+              <strong>FAR 52.204-21 &amp; CMMC Level 1</strong>
+              <p>All 17 basic safeguarding controls tracked, audited, and documented with NIST SP 800-171 alignment pathways.</p>
+            </div>
+            <div class="sec-item">
+              <strong>Section 889 &amp; TAA Supply-Chain Screening</strong>
+              <p>Every hardware and software quote is verified against FAR 52.204-25 prohibited telecommunications equipment lists before submission.</p>
+            </div>
+          </div>
+
+          <div>
+            <h3>Clear Boundaries</h3>
+            <div class="sec-item">
+              <strong>FCL Sponsorship Readiness (32 CFR Part 117)</strong>
+              <p>Corporate security governance (SMO, FSO, ITPSO roles and FOCI package) is pre-structured for immediate prime subcontracting and streamlined DD Form 254 Facility Clearance sponsorship.</p>
+            </div>
+            <div class="sec-item">
+              <strong>Zero-CUI Public Web &amp; AI Policy</strong>
+              <p>No Controlled Unclassified Information (CUI), classified specifications, or sensitive PII is ever ingested into public web forms or commercial AI tools.</p>
+            </div>
+            <div class="sec-item">
+              <strong>Section 508 &amp; Zero External Runtime Dependencies</strong>
+              <p>WCAG 2.1 AA contrast, full keyboard navigation, and 100% self-hosted assets with zero third-party tracking scripts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: FAQ -->
+    <section id="faq" class="section-pad">
+      <div class="wrap section-content">
+        <div class="editorial-head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Direct answers before the call</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>Do you accept Government Purchase Cards (GPC) for micro-purchases?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Yes. Bastion Tech Solutions LLC accepts Government Purchase Cards for IT hardware, software renewals, and technical services up to the $10,000 micro-purchase threshold, with Level 2/Level 3 card data and federal tax-exempt processing.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>How quickly can you dispatch on-site in the DMV area?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Our technical team operates directly inside Northern Virginia, Washington, D.C., and suburban Maryland, enabling same-day or next-business-day physical dispatch for workstation refreshes, component replacements, and network troubleshooting.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>How does your security clearance posture work for prime teaming?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Our U.S. citizen technical principals hold active individual federal clearances ranging from Public Trust through Top Secret/SCI. Corporate Key Management Personnel governance is pre-structured under 32 CFR Part 117 (NISPOM) to support streamlined DD Form 254 Facility Clearance sponsorship upon subcontract award.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>What is your turnaround time on RFQs and Sources Sought notices?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>We confirm bid/no-bid and deliver compliant Section 889-vetted pricing quotes or tailored capability responses within one business day.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: CONTACT & TEAMING -->
+    <section id="contact" class="section-pad">
+      <div class="wrap section-content">
+        <div class="split-grid reveal">
+          <div>
+            <span class="eyebrow">Next Step</span>
+            <h2 style="font-family:var(--font-body); font-size:clamp(2rem,3.8vw,3.1rem); line-height:1.1; margin:0 0 1.25rem;">Start a solicitation quote or teaming conversation</h2>
+            <p style="color:var(--text-muted); margin:0 0 2rem; max-width:520px;">Send solicitation details, GPC hardware requirements, or prime subcontracting scope. Direct corporate response within one business day.</p>
+            <dl class="spec-list">
+              <div>
+                <dt>Contracts &amp; RFQs</dt>
+                <dd class="mono"><span>contracts@bastiontechsolutions.com</span><button class="copy-inline" type="button" data-copy="contracts@bastiontechsolutions.com">COPY</button></dd>
               </div>
+              <div>
+                <dt>Prime Teaming</dt>
+                <dd class="mono">capture@bastiontechsolutions.com</dd>
+              </div>
+              <div>
+                <dt>Billing &amp; GPC</dt>
+                <dd class="mono">billing@bastiontechsolutions.com</dd>
+              </div>
+              <div>
+                <dt>Operating Region</dt>
+                <dd>Northern Virginia &bull; Washington, D.C. &bull; Maryland</dd>
+              </div>
+            </dl>
+          </div>
+
+          <form id="contact-form" class="contact-form" action="https://formspree.io/f/[INSERT_FORM_ENDPOINT]" method="POST">
+            <div class="notice-line" role="note">
+              <strong>Zero-CUI Notice:</strong> Do not submit Controlled Unclassified Information (CUI), classified details, or sensitive PII via this public form.
             </div>
-            <div id="explorer-body" class="explorer-body"></div>
-          </div>
-        </div>
-
-        <div class="card-grid">
-          <article class="card tilt-card reveal" style="--delay:0ms">
-            <span class="badge mono">NAICS 541513 &bull; DD01/DE01</span>
-            <h3>Managed IT Services (MSP)</h3>
-            <p>Proactive 24/7 endpoint monitoring, patch management, Tier 1–3 service desk augmentation, and Zero Trust workstation operations.</p>
-          </article>
-          <article class="card tilt-card reveal" style="--delay:70ms">
-            <span class="badge mono">NAICS 541512 &bull; DA01/DH01</span>
-            <h3>Cloud &amp; Network Engineering</h3>
-            <p>Secure cloud migrations, Linux/Azure/AWS/M365 administration, LAN/WAN routing &amp; switching, and resilient backup architecture.</p>
-          </article>
-          <article class="card tilt-card reveal" style="--delay:140ms">
-            <span class="badge mono">NAICS 541519 &bull; DJ01/DJ10</span>
-            <h3>Cybersecurity &amp; AI Support</h3>
-            <p>CIS/STIG hardening, EDR deployment, FAR 52.204-21 / CMMC Level 1 readiness, and secure Zero-CUI operational automation.</p>
-          </article>
-          <article class="card tilt-card reveal" style="--delay:210ms">
-            <span class="badge mono">NAICS 811210 &bull; 7B20/7B22</span>
-            <h3>DMV Hardware Refresh &amp; Field Ops</h3>
-            <p>Rapid physical workstation/server refresh, component swaps, imaging, and Section 889-vetted fulfillment across DC, MD &amp; Northern VA.</p>
-          </article>
-        </div>
-
-        <div class="ecosystem-strip reveal" style="--delay:100ms" aria-label="Technical Standards and OEM Alignment">
-          <div>
-            <span class="eco-label mono">Security &amp; Compliance</span>
-            <p>FAR 52.204-21 &bull; CMMC Level 1 &bull; NIST SP 800-171 &bull; CIS / DISA STIG &bull; Section 889 &bull; Zero-CUI OPSEC</p>
-          </div>
-          <div>
-            <span class="eco-label mono">Cloud &amp; Infrastructure</span>
-            <p>AWS &bull; Microsoft Azure &amp; M365 GCC &bull; RHEL / Ubuntu Linux &bull; Windows Server &bull; Docker / KVM</p>
-          </div>
-          <div>
-            <span class="eco-label mono">Vetted Hardware Sourcing</span>
-            <p>Dell Technologies &bull; HPE &bull; Cisco &bull; Palo Alto Networks &bull; Lenovo (TAA &amp; Section 889 Screened)</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- NCR Tactical Radar + Procurement Credentials -->
-    <section id="govcon" class="section section-alt">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="eyebrow">National Capital Region &amp; Federal Compliance</p>
-          <h2>DMV Coverage &amp; Procurement Credentials</h2>
-          <p>Select a DMV theater below to inspect our coverage across Washington, D.C., Northern Virginia, and Maryland. <a href="govcon.html">Full GovCon profile &rarr;</a></p>
-        </div>
-
-        <div class="radar-shell reveal" style="--delay:40ms">
-          <div class="radar-viewport">
-            <canvas id="dmv-radar-canvas" aria-hidden="true"></canvas>
-            <div class="radar-hud-top mono">
-              <span id="radar-status">NCR THEATER // ALL DMV HUBS ACTIVE</span>
-              <span>38.9072° N, 77.0369° W</span>
+            <div class="field">
+              <label for="name">Name &amp; Organization</label>
+              <input id="name" name="name" type="text" required placeholder="Agency or Prime Contractor" />
             </div>
-          </div>
-          <div class="radar-controls" role="group" aria-label="DMV Operational Hubs">
-            <button class="radar-btn active" type="button" data-radar="all">
-              <strong>All National Capital Region (DMV)</strong>
-              <span>Full overview &bull; Same/next-day cleared partner field ops across DC, MD &amp; NoVA</span>
-            </button>
-            <button class="radar-btn" type="button" data-radar="nova">
-              <strong>Northern Virginia &amp; Pentagon Corridor</strong>
-              <span>VA eVA &bull; DoD PIEE / WAWF &bull; Tysons / Reston / Arlington prime teaming hub</span>
-            </button>
-            <button class="radar-btn" type="button" data-radar="dc">
-              <strong>Washington, D.C. Federal Core</strong>
-              <span>DC OCP &bull; GSA / Treasury IPP / Civilian Agencies &bull; Rapid GPC micro-purchases</span>
-            </button>
-            <button class="radar-btn" type="button" data-radar="md">
-              <strong>Maryland &amp; Fort Meade Cyber Corridor</strong>
-              <span>MD eMMA &bull; Cyber &amp; IC/DoD subcontractor surge &bull; DD 254 FCL readiness</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="govcon-grid">
-          <div class="panel reveal" style="--delay:0ms">
-            <h3>Entity &amp; Registration Identifiers</h3>
-            <table class="data-table">
-              <tbody>
-                <tr><th>Legal Business Name</th><td><strong>Bastion Tech Solutions LLC</strong></td></tr>
-                <tr><th>State of Formation</th><td>Commonwealth of Virginia</td></tr>
-                <tr><th>Service Region</th><td>Washington, D.C. Metro (DC, MD, VA) &amp; Nationwide</td></tr>
-                <tr><th>Unique Entity ID (UEI)</th><td><code>Pending SAM.gov Issuance</code></td></tr>
-                <tr><th>CAGE Code</th><td><code>Pending CAGE Assignment</code></td></tr>
-                <tr><th>DoD PIEE / WAWF</th><td>Solicitation Module &amp; WAWF Ready</td></tr>
-                <tr><th>Civilian / State Portals</th><td>Treasury IPP &bull; VA eVA &bull; MD eMMA &bull; DC OCP &bull; SBA SubNet</td></tr>
-                <tr><th>GPC Micro-Purchases</th><td>Accepted (Level 2 / Level 3 Data Enabled, Tax Exempt)</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="panel reveal" style="--delay:90ms">
-            <h3>NAICS &amp; Service Classifications</h3>
-            <table class="data-table">
-              <thead>
-                <tr><th>NAICS</th><th>Description ($34M SBA Small Business)</th></tr>
-              </thead>
-              <tbody>
-                <tr><td class="mono"><strong>541513</strong></td><td>Computer Facilities Management Services <em>(Primary MSP)</em></td></tr>
-                <tr><td class="mono"><strong>541512</strong></td><td>Computer Systems Design Services <em>(Cloud &amp; Networking)</em></td></tr>
-                <tr><td class="mono"><strong>541519</strong></td><td>Other Computer Related Services <em>(Cyber, Software &amp; ITVAR)</em></td></tr>
-                <tr><td class="mono"><strong>811210</strong></td><td>Electronic &amp; Precision Equipment Repair &amp; Maintenance</td></tr>
-              </tbody>
-            </table>
-            <div class="callout">
-              <strong>Security Posture &amp; FCL Sponsorship Readiness:</strong> All four U.S. citizen founding partners hold active individual federal clearances (Public Trust through TS/SCI). Corporate KMP roles (SMO, FSO, ITPSO) are pre-structured under <strong>32 CFR Part 117 (NISPOM)</strong> for immediate subcontracting and streamlined <strong>DD Form 254 FCL sponsorship</strong>.
+            <div class="field">
+              <label for="email">Work Email</label>
+              <input id="email" name="email" type="email" required placeholder="name@agency.gov" />
             </div>
-          </div>
+            <div class="field">
+              <label for="topic">Engagement Path</label>
+              <select id="topic" name="topic">
+                <option value="GPC Micro-Purchase (<= $10K)">GPC Micro-Purchase (&le; $10K)</option>
+                <option value="Simplified RFQ (SAP <= $250K)">Simplified RFQ (SAP &le; $250K)</option>
+                <option value="Prime Teaming / DD 254 Subcontract">Prime Teaming / DD 254 Subcontract</option>
+                <option value="Sources Sought / RFI">Sources Sought / RFI</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">Scope Summary</label>
+              <textarea id="message" name="message" rows="4" required placeholder="Solicitation #, NAICS, timeline, or hardware/MSP scope..."></textarea>
+            </div>
+            <button class="btn-bracket btn-bracket-accent" type="submit"><span class="b-inner">Send Inquiry</span></button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
-
-        <div class="acq-track">
-          <div class="acq-step reveal" style="--delay:0ms">
-            <span class="acq-num mono">Path 01</span>
-            <h4>GPC Micro-Purchase</h4>
-            <p>Instant Level 2/3 card checkout for IT hardware, software, or micro-services &le; $10,000.</p>
-          </div>
-          <div class="acq-step reveal" style="--delay:80ms">
-            <span class="acq-num mono">Path 02</span>
-            <h4>Simplified RFQ (SAP)</h4>
-            <p>Fast Firm-Fixed-Price quotes &le; $250K via SAM.gov, DoD PIEE, VA eVA, MD eMMA &amp; DC OCP.</p>
-          </div>
-          <div class="acq-step reveal" style="--delay:160ms">
-            <span class="acq-num mono">Path 03</span>
-            <h4>Cleared Prime Subcontract</h4>
-            <p>Small-business workshare &amp; agile cleared surge engineers for DMV integrators.</p>
-          </div>
-          <div class="acq-step reveal" style="--delay:240ms">
-            <span class="acq-num mono">Path 04</span>
-            <h4>DD 254 FCL Sponsorship</h4>
-            <p>Turnkey 32 CFR Part 117 KMP &amp; FOCI packet pre-assembled for rapid DCSA sponsorship.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- STAGE 04: Four-Founder KMP Tetrahedron (Hovering pivots the 3D Stage!) -->
-    <section id="leadership" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="eyebrow">Founding Leadership &amp; KMP Structure</p>
-          <h2>Four-Founder Senior Execution Model</h2>
-          <p>Every contract is led and executed directly by our four U.S. citizen founding partners—eliminating layers of junior handoffs and Beltway overhead.</p>
-        </div>
-        <div class="card-grid">
-          <article class="card tilt-card founder-card reveal" data-founder="0" style="--delay:0ms">
-            <span class="badge">Secret Cleared</span>
-            <h3>Fuwad Tufail</h3>
-            <p class="role">Managing Partner &amp; Senior Management Official (SMO)</p>
-            <p>Leads federal capture strategy, DoD/DHS infrastructure delivery, micro-purchase execution, and prime contractor alliances across Northern Virginia.</p>
-          </article>
-          <article class="card tilt-card founder-card reveal" data-founder="1" style="--delay:70ms">
-            <span class="badge">Top Secret Cleared</span>
-            <h3>Nhan Ngyugen</h3>
-            <p class="role">Founding Partner &amp; ITPSO / Technical Lead</p>
-            <p>Directs enterprise cloud &amp; systems architecture, cleared field hardware operations, and AI capture automation pipelines.</p>
-          </article>
-          <article class="card tilt-card founder-card reveal" data-founder="2" style="--delay:140ms">
-            <span class="badge badge-gold">Top Secret / SCI Cleared</span>
-            <h3>Ehson Ahmsa</h3>
-            <p class="role">Founding Partner &amp; Facility Security Officer (FSO)</p>
-            <p>Oversees cybersecurity engineering, FAR 52.204-21 / CMMC Level 1 &amp; NIST SP 800-171 compliance, OPSEC governance, and proposal QA.</p>
-          </article>
-          <article class="card tilt-card founder-card reveal" data-founder="3" style="--delay:210ms">
-            <span class="badge">Public Trust Cleared</span>
-            <h3>Husam Tufail</h3>
-            <p class="role">Founding Partner &amp; Operations / Finance Lead</p>
-            <p>Manages federal civilian engagements (GSA, HHS, VA, Treasury), state/local DMV portals, WAWF/IPP/GPC invoicing, and vendor fulfillment.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- STAGE 05: Comms Uplink Contact & Teaming -->
-    <section id="contact" class="section section-alt">
-      <div class="container form-grid">
-        <div class="reveal">
-          <p class="eyebrow">Contact &amp; Teaming</p>
-          <h2 style="margin:0 0 0.75rem; color:#FFFFFF; font-size:2.1rem;">Partner With Bastion Tech Solutions LLC</h2>
-          <p style="color:var(--ink-300);">Reach our founding partners directly for federal RFQs, GPC micro-purchase quotes, Sources Sought responses, or cleared prime subcontracting across DC, Maryland, and Virginia. Response SLA: <strong style="color:#FFFFFF;">within 1 business day</strong>.</p>
-          <ul class="contact-list">
-            <li><strong>Contracts &amp; RFQs:</strong> <code>contracts@bastiontechsolutions.com</code> <button class="copy-btn" type="button" data-copy="contracts@bastiontechsolutions.com">Copy</button></li>
-            <li><strong>Prime Teaming:</strong> <code>capture@bastiontechsolutions.com</code></li>
-            <li><strong>Billing &amp; GPC:</strong> <code>billing@bastiontechsolutions.com</code></li>
-            <li><strong>Service Area:</strong> Washington, D.C. &bull; Northern Virginia &bull; Suburban Maryland</li>
-          </ul>
-        </div>
-
-        <form id="contact-form" class="panel reveal" style="--delay:100ms" action="https://formspree.io/f/[INSERT_FORM_ENDPOINT]" method="POST">
-          <div class="callout callout-warn" style="margin-top:0; margin-bottom:1rem;" role="note">
-            <strong>Zero-CUI Security Notice:</strong> Do not submit Controlled Unclassified Information (CUI), classified data, or sensitive PII via this public form.
-          </div>
-          <div class="form-field">
-            <label for="name">Full Name &amp; Organization</label>
-            <input id="name" name="name" type="text" required placeholder="Jane Doe — Agency or Prime Contractor" />
-          </div>
-          <div class="form-field">
-            <label for="email">Work Email</label>
-            <input id="email" name="email" type="email" required placeholder="jane.doe@agency.gov" />
-          </div>
-          <div class="form-field">
-            <label for="topic">Inquiry Type</label>
-            <select id="topic" name="topic">
-              <option value="RFQ / Micro-Purchase (GPC)">RFQ / Micro-Purchase (GPC)</option>
-              <option value="Prime Teaming / DD 254 Subcontract">Prime Teaming / DD 254 Subcontract</option>
-              <option value="Sources Sought / RFI">Sources Sought / RFI</option>
-              <option value="General Inquiry">General Inquiry</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label for="message">Opportunity / Scope Summary</label>
-            <textarea id="message" name="message" rows="4" required placeholder="Solicitation #, NAICS, delivery timeline, or teaming scope..."></textarea>
-          </div>
-          <button class="btn btn-primary btn-magnetic" type="submit">Send Inquiry</button>
-          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
-        </form>
       </div>
     </section>
   </main>
 
-  <!-- Minimalist Section Progress Indicator -->
-  <aside class="stage-hud mono" aria-label="Section Navigation">
-    <div class="stage-dots">
-      <button class="stage-dot active" type="button" data-jump="#top" aria-label="Overview"></button>
-      <button class="stage-dot" type="button" data-jump="#services" aria-label="Capabilities"></button>
-      <button class="stage-dot" type="button" data-jump="#govcon" aria-label="NCR &amp; GovCon"></button>
-      <button class="stage-dot" type="button" data-jump="#leadership" aria-label="Leadership"></button>
-      <button class="stage-dot" type="button" data-jump="#contact" aria-label="Contact"></button>
-    </div>
-    <span id="stage-hud-label" class="stage-label">01 OVERVIEW</span>
-  </aside>
-
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <strong>Bastion Tech Solutions LLC</strong> &bull; Northern Virginia (National Capital Region), USA<br />
-        <span class="mono">Primary NAICS: 541513 &bull; Small Business &bull; Section 508 / WCAG 2.1 AA Aligned &bull; Zero-CUI Public Site</span>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">BASTION TECH SOLUTIONS LLC</p>
+          <p style="margin:0 0 1.25rem; max-width:380px;">Virginia Small Business Managed Service Provider delivering federal IT operations, cloud engineering, cybersecurity compliance, and DMV field hardware support.</p>
+          <a class="btn-bracket btn-bracket-accent" href="assets/capability-statement.pdf" download><span class="b-inner">Capability Statement (PDF)</span></a>
+        </div>
+        <div>
+          <span class="eyebrow" style="margin-bottom:0.85rem;">Navigation</span>
+          <ul class="footer-links">
+            <li><a href="#who-we-serve">Who We Serve</a></li>
+            <li><a href="#capabilities">What We Deliver</a></li>
+            <li><a href="services.html">Service Specification</a></li>
+            <li><a href="govcon.html">GovCon Profile</a></li>
+            <li><a href="contact.html">Direct Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <span class="eyebrow" style="margin-bottom:0.85rem;">Documents &amp; Feeds</span>
+          <ul class="footer-links">
+            <li><a href="assets/capability-statement.pdf" download>1-Page Capability PDF</a></li>
+            <li><a href="docs/Bastion_Capability_Statement.md">Capability Statement (.md)</a></li>
+            <li><a href="llms.txt">llms.txt</a></li>
+            <li><a href="agent-manifest.json">agent-manifest.json</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <a href="llms.txt">llms.txt</a> &bull;
-        <a href="agent-manifest.json">agent-manifest.json</a> &bull;
-        <a href="assets/capability-statement.pdf" download>Capability PDF</a> &bull;
-        <a href="govcon.html">GovCon Profile</a>
+      <div class="footer-bottom mono">
+        <span>&copy; Bastion Tech Solutions LLC &bull; Northern Virginia (NCR) &bull; Primary NAICS 541513</span>
+        <span>Section 508 / WCAG 2.1 AA Aligned &bull; Zero-CUI Public Site</span>
       </div>
     </div>
   </footer>
+
   <script src="main.js" defer></script>
   <script type="module" src="three-scenes.js"></script>
 </body>

@@ -1,36 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Page Not Found | Bastion Tech Solutions LLC</title>
   <meta name="description" content="Requested page not found on Bastion Tech Solutions LLC." />
-  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#d07033" />
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <canvas id="stage-canvas" aria-hidden="true"></canvas>
-  <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand-link" href="index.html">
-        <img src="assets/logo-mark.svg" alt="" width="40" height="40">
-        <span>
-          <span class="brand-main">BASTION</span>
-          <span class="brand-sub">Tech Solutions LLC</span>
-        </span>
-      </a>
-    </div>
-  </header>
-  <main id="main-content" class="section">
-    <div class="container" style="max-width:640px; text-align:center; padding:4rem 1rem;">
-      <span class="badge mono">HTTP 404</span>
-      <h1 style="color:var(--ink-100); margin:1rem 0 0.75rem;">Page Not Found</h1>
-      <p style="color:var(--ink-300);">The requested page could not be located. Visit our GovCon profile or download our 1-page Capability Statement below.</p>
-      <div class="btn-group" style="justify-content:center; margin-top:1.75rem;">
-        <a class="btn btn-primary" href="index.html">Return Home</a>
-        <a class="btn btn-secondary" href="govcon.html">GovCon Profile</a>
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+  <canvas id="stage-canvas" aria-hidden="true"></canvas>
+
+  <div class="corner-frame">
+    <a class="corner-mark corner-tl" href="index.html" aria-label="Bastion Tech Solutions Home">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+        <path d="M7 5H19L24 10V14L20 16L25 18V23L20 27H7V5Z" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 11H18M12 16H17M12 21H19" stroke="#d07033" stroke-width="2"/>
+      </svg>
+    </a>
+  </div>
+
+  <main id="main-content" class="hero">
+    <div class="wrap">
+      <div class="hero-col">
+        <span class="eyebrow">HTTP 404</span>
+        <h1>Page Not Found</h1>
+        <p style="color:var(--text-muted); margin:0 0 2rem; max-width:520px;">The requested route could not be located. Return to the overview or inspect our federal contracting credentials.</p>
+        <div class="cta-row">
+          <a class="btn-bracket btn-bracket-accent" href="index.html"><span class="b-inner">Return Home</span></a>
+          <span class="cta-or">or</span>
+          <a class="btn-bracket" href="govcon.html"><span class="b-inner">GovCon Profile</span></a>
+        </div>
       </div>
     </div>
   </main>
