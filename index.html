@@ -31,6 +31,9 @@
   </script>
 </head>
 <body>
+  <!-- Persistent Scroll-Choreographed 3D WebGL Stage -->
+  <canvas id="stage-canvas" aria-hidden="true"></canvas>
+
   <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -46,9 +49,9 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <nav aria-label="Primary Navigation">
         <ul class="nav-list" id="primary-nav">
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#govcon">GovCon Data</a></li>
+          <li><a href="#top" class="active-link">Home</a></li>
+          <li><a href="#services">Capabilities</a></li>
+          <li><a href="#govcon">NCR &amp; GovCon</a></li>
           <li><a href="#leadership">Leadership</a></li>
           <li><a href="#agents">Agent API</a></li>
           <li><a href="#contact" class="nav-cta">Teaming &amp; Contact</a></li>
@@ -58,20 +61,22 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero + Live Federal Snapshot -->
+    <!-- STAGE 01: Three.js 3D Tactical Geodesic Shield Hero -->
     <section id="top" class="hero">
-      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
-      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
       <div class="container hero-grid">
-        <div class="reveal in-view" style="--delay:0ms">
-          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Washington, D.C. Metro (DMV) &bull; Federal &amp; Defense IT</p>
+        <div>
+          <div class="hud-bar mono">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="hud-decode" data-text="NCR 38.90° N • DMV FEDERAL IT • ZERO-CUI • SEC-889">NCR 38.90° N • DMV FEDERAL IT • ZERO-CUI • SEC-889</span>
+          </div>
           <h1>Mission-Ready Managed IT &amp; <span class="accent-gradient">Cleared Technical Operations</span> at Startup Velocity.</h1>
           <p class="hero-lead">
-            <strong>Bastion Tech Solutions LLC</strong> is a Virginia Small Business Managed Service Provider (MSP) built for federal civilian agencies, defense commands, and DMV prime contractors. Our four cleared founding partners deliver cloud, networking, cybersecurity, software support, and rapid on-site hardware operations—without bloated Beltway overhead.
+            <strong>Bastion Tech Solutions LLC</strong> is a Virginia Small Business Managed Service Provider (MSP) engineered for federal civilian agencies, defense commands, and DMV prime contractors. Four cleared founding partners deliver cloud, networking, cybersecurity, and rapid on-site hardware execution—without Beltway overhead.
           </p>
           <div class="btn-group">
-            <a class="btn btn-primary" href="assets/capability-statement.pdf" download>Download Capability Statement (PDF)</a>
-            <a class="btn btn-secondary" href="#govcon">View UEI, CAGE &amp; NAICS</a>
+            <a class="btn btn-primary btn-magnetic" href="assets/capability-statement.pdf" download>Download Capability Statement (PDF)</a>
+            <a class="btn btn-secondary btn-magnetic" href="#govcon">Inspect UEI, CAGE &amp; NCR Radar</a>
+            <button id="hero-warp-btn" class="btn btn-warp btn-magnetic mono" type="button">Pulse 3D Field</button>
           </div>
           <div class="trust-inline" role="list" aria-label="Key Differentiators">
             <span role="listitem"><span class="trust-dot"></span><strong>100% U.S. Citizen</strong> Founding Team</span>
@@ -80,7 +85,7 @@
           </div>
         </div>
 
-        <aside class="hero-card reveal in-view" style="--delay:120ms" aria-label="Federal Contracting Snapshot">
+        <aside class="hero-card tilt-card" aria-label="Federal Contracting Snapshot">
           <div class="hero-card-head">
             <h2>Federal Snapshot</h2>
             <span class="status-pill">GPC Accepted</span>
@@ -119,89 +124,118 @@
       </div>
     </section>
 
-    <!-- Impact Metrics Strip -->
+    <!-- Operational Readiness Metrics Ribbon -->
     <section class="metrics-strip" aria-label="Operational Readiness Metrics">
       <div class="container metrics-grid">
         <div class="metric-item reveal" style="--delay:0ms">
           <span class="metric-val mono">4</span>
           <span class="metric-lbl">Cleared Founding Partners</span>
         </div>
-        <div class="metric-item reveal" style="--delay:80ms">
+        <div class="metric-item reveal" style="--delay:70ms">
           <span class="metric-val mono">24/7</span>
-          <span class="metric-lbl">Managed IT &amp; Response</span>
+          <span class="metric-lbl">Managed IT &amp; Monitoring</span>
         </div>
-        <div class="metric-item reveal" style="--delay:160ms">
+        <div class="metric-item reveal" style="--delay:140ms">
           <span class="metric-val mono">&le; $10K</span>
           <span class="metric-lbl">Instant GPC Micro-Purchase</span>
         </div>
-        <div class="metric-item reveal" style="--delay:240ms">
+        <div class="metric-item reveal" style="--delay:210ms">
           <span class="metric-val mono">&lt; 24h</span>
           <span class="metric-lbl">Capture &amp; Quote Turnaround</span>
         </div>
       </div>
     </section>
 
-    <!-- Core Capabilities -->
+    <!-- STAGE 02: Interactive 3D Capability Hologram Explorer + Tilt Cards -->
     <section id="services" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <p class="eyebrow">Core Capabilities</p>
-          <h2>End-to-End IT Operations Built for Government Environments</h2>
-          <p>Aligned directly to federal NAICS and PSC classifications for frictionless micro-purchases, Simplified Acquisition RFQs, and cleared prime subcontracting. <a href="services.html" style="color:var(--blue-600); font-weight:600;">Explore full service catalog &rarr;</a></p>
+          <p class="eyebrow">Stage 02 &bull; Core Capabilities</p>
+          <h2>Interactive 3D Mission Architecture &amp; Service Catalog</h2>
+          <p>Switch across our four NAICS domains to morph the live 3D hologram (drag to orbit) and inspect SLAs, federal PSC alignment, and acquisition paths. <a href="services.html">Full service specification &rarr;</a></p>
         </div>
+
+        <div class="explorer-shell reveal" style="--delay:50ms">
+          <div class="explorer-tabs" role="tablist" aria-label="Service Domains">
+            <button class="exp-tab active" type="button" data-service="msp">01. Managed IT (541513)</button>
+            <button class="exp-tab" type="button" data-service="cloud">02. Cloud &amp; Network (541512)</button>
+            <button class="exp-tab" type="button" data-service="cyber">03. Cyber &amp; AI Ops (541519)</button>
+            <button class="exp-tab" type="button" data-service="hardware">04. DMV Field Hardware (811210)</button>
+          </div>
+          <div class="explorer-layout">
+            <div class="hologram-box">
+              <canvas id="capability-canvas" aria-hidden="true"></canvas>
+              <div class="hologram-caption mono">
+                <span id="holo-model-label">MODEL // MSP TORUS-SHIELD</span>
+                <span>DRAG TO ORBIT</span>
+              </div>
+            </div>
+            <div id="explorer-body" class="explorer-body"></div>
+          </div>
+        </div>
+
         <div class="card-grid">
-          <article class="card reveal" style="--delay:0ms">
+          <article class="card tilt-card reveal" style="--delay:0ms">
             <span class="badge mono">NAICS 541513 &bull; DD01/DE01</span>
             <h3>Managed IT Services (MSP)</h3>
-            <p>Proactive 24/7 endpoint monitoring, patch management, Tier 1–3 service desk augmentation, and SLA-backed IT operations for federal offices and regional program teams.</p>
-            <ul>
-              <li>Remote &amp; on-site DMV helpdesk support</li>
-              <li>Asset lifecycle &amp; configuration management</li>
-              <li>Zero Trust endpoint hardening &amp; MFA</li>
-            </ul>
+            <p>Proactive 24/7 endpoint monitoring, patch management, Tier 1–3 service desk augmentation, and Zero Trust workstation operations.</p>
           </article>
-          <article class="card reveal" style="--delay:70ms">
+          <article class="card tilt-card reveal" style="--delay:70ms">
             <span class="badge mono">NAICS 541512 &bull; DA01/DH01</span>
             <h3>Cloud &amp; Network Engineering</h3>
-            <p>Secure cloud migrations, hybrid infrastructure administration, and enterprise network design across Microsoft 365, Azure, AWS, Linux, and Cisco/enterprise environments.</p>
-            <ul>
-              <li>Cloud modernization &amp; tenant administration</li>
-              <li>LAN/WAN switching, routing &amp; VPN architecture</li>
-              <li>NIST SP 800-171 &amp; CMMC Level 1 alignment</li>
-            </ul>
+            <p>Secure cloud migrations, Linux/Azure/AWS/M365 administration, LAN/WAN routing &amp; switching, and resilient backup architecture.</p>
           </article>
-          <article class="card reveal" style="--delay:140ms">
+          <article class="card tilt-card reveal" style="--delay:140ms">
             <span class="badge mono">NAICS 541519 &bull; DJ01/DJ10</span>
-            <h3>Cybersecurity &amp; Application Support</h3>
-            <p>Endpoint defense, vulnerability management, sustainment, custom automation scripting, and AI-accelerated workflow modernization with strict Zero-CUI discipline.</p>
-            <ul>
-              <li>CIS/STIG hardening &amp; continuous patching</li>
-              <li>Workflow automation &amp; SOP engineering</li>
-              <li>FAR 52.204-21 / Section 889 compliance</li>
-            </ul>
+            <h3>Cybersecurity &amp; AI Support</h3>
+            <p>CIS/STIG hardening, EDR deployment, FAR 52.204-21 / CMMC Level 1 readiness, and secure Zero-CUI operational automation.</p>
           </article>
-          <article class="card reveal" style="--delay:210ms">
+          <article class="card tilt-card reveal" style="--delay:210ms">
             <span class="badge mono">NAICS 811210 &bull; 7B20/7B22</span>
-            <h3>On-Site Hardware Refresh &amp; Field Ops</h3>
-            <p>Rapid-response physical hardware replacement, motherboard/component swaps, workstation imaging, and Section 889-vetted fulfillment across DC, Maryland, and Northern Virginia.</p>
-            <ul>
-              <li>Bulk hardware refresh &amp; break-fix repair</li>
-              <li>Cleared personnel available for sensitive sites</li>
-              <li>Rapid GPC (&le; $10K) &amp; DMV metro mobilization</li>
-            </ul>
+            <h3>DMV Hardware Refresh &amp; Field Ops</h3>
+            <p>Rapid physical workstation/server refresh, component swaps, imaging, and Section 889-vetted fulfillment across DC, MD &amp; Northern VA.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Procurement & GovCon Data -->
+    <!-- STAGE 03: 3D National Capital Region (DMV) Tactical Radar + Procurement Credentials -->
     <section id="govcon" class="section section-alt">
       <div class="container">
         <div class="section-header reveal">
-          <p class="eyebrow">Government Contracting &amp; Compliance</p>
-          <h2>Procurement &amp; Teaming Credentials</h2>
-          <p>Structured for direct Government Purchase Card (GPC) micro-purchases, Simplified Acquisition RFQs, civilian/Public Trust task orders, and cleared prime teaming agreements. <a href="govcon.html" style="color:var(--blue-600); font-weight:600;">Full GovCon profile &rarr;</a></p>
+          <p class="eyebrow">Stage 03 &bull; NCR Dispatch &amp; Federal Compliance</p>
+          <h2>3D National Capital Region Radar &amp; Procurement Credentials</h2>
+          <p>Select a DMV theater below to pivot the 3D dispatch radar across Washington, D.C., Northern Virginia, and Maryland. <a href="govcon.html">Full GovCon profile &rarr;</a></p>
         </div>
+
+        <div class="radar-shell reveal" style="--delay:40ms">
+          <div class="radar-viewport">
+            <canvas id="dmv-radar-canvas" aria-hidden="true"></canvas>
+            <div class="radar-hud-top mono">
+              <span id="radar-status">NCR THEATER // ALL DMV HUBS ACTIVE</span>
+              <span>38.9072° N, 77.0369° W</span>
+            </div>
+          </div>
+          <div class="radar-controls" role="group" aria-label="DMV Operational Hubs">
+            <button class="radar-btn active" type="button" data-radar="all">
+              <strong>All National Capital Region (DMV)</strong>
+              <span>Full overview &bull; Same/next-day cleared partner field ops across DC, MD &amp; NoVA</span>
+            </button>
+            <button class="radar-btn" type="button" data-radar="nova">
+              <strong>Northern Virginia &amp; Pentagon Corridor</strong>
+              <span>VA eVA &bull; DoD PIEE / WAWF &bull; Tysons / Reston / Arlington prime teaming hub</span>
+            </button>
+            <button class="radar-btn" type="button" data-radar="dc">
+              <strong>Washington, D.C. Federal Core</strong>
+              <span>DC OCP &bull; GSA / Treasury IPP / Civilian Agencies &bull; Rapid GPC micro-purchases</span>
+            </button>
+            <button class="radar-btn" type="button" data-radar="md">
+              <strong>Maryland &amp; Fort Meade Cyber Corridor</strong>
+              <span>MD eMMA &bull; Cyber &amp; IC/DoD subcontractor surge &bull; DD 254 FCL readiness</span>
+            </button>
+          </div>
+        </div>
+
         <div class="govcon-grid">
           <div class="panel reveal" style="--delay:0ms">
             <h3>Entity &amp; Registration Identifiers</h3>
@@ -218,7 +252,7 @@
               </tbody>
             </table>
           </div>
-          <div class="panel reveal" style="--delay:100ms">
+          <div class="panel reveal" style="--delay:90ms">
             <h3>NAICS &amp; Service Classifications</h3>
             <table class="data-table">
               <thead>
@@ -232,41 +266,64 @@
               </tbody>
             </table>
             <div class="callout">
-              <strong>Security Posture &amp; FCL Sponsorship Readiness:</strong> All four U.S. citizen founding partners hold active individual federal clearances (Public Trust through TS/SCI). Corporate Key Management Personnel (SMO, FSO, ITPSO) are pre-structured under <strong>32 CFR Part 117 (NISPOM)</strong> for immediate subcontracting and streamlined <strong>DD Form 254 Facility Clearance (FCL) sponsorship</strong> with cleared prime contractors.
+              <strong>Security Posture &amp; FCL Sponsorship Readiness:</strong> All four U.S. citizen founding partners hold active individual federal clearances (Public Trust through TS/SCI). Corporate KMP roles (SMO, FSO, ITPSO) are pre-structured under <strong>32 CFR Part 117 (NISPOM)</strong> for immediate subcontracting and streamlined <strong>DD Form 254 FCL sponsorship</strong>.
             </div>
+          </div>
+        </div>
+
+        <div class="acq-track">
+          <div class="acq-step reveal" style="--delay:0ms">
+            <span class="acq-num mono">Path 01</span>
+            <h4>GPC Micro-Purchase</h4>
+            <p>Instant Level 2/3 card checkout for IT hardware, software, or micro-services &le; $10,000.</p>
+          </div>
+          <div class="acq-step reveal" style="--delay:80ms">
+            <span class="acq-num mono">Path 02</span>
+            <h4>Simplified RFQ (SAP)</h4>
+            <p>Fast Firm-Fixed-Price quotes &le; $250K via SAM.gov, DoD PIEE, VA eVA, MD eMMA &amp; DC OCP.</p>
+          </div>
+          <div class="acq-step reveal" style="--delay:160ms">
+            <span class="acq-num mono">Path 03</span>
+            <h4>Cleared Prime Subcontract</h4>
+            <p>Small-business workshare &amp; agile cleared surge engineers for DMV integrators.</p>
+          </div>
+          <div class="acq-step reveal" style="--delay:240ms">
+            <span class="acq-num mono">Path 04</span>
+            <h4>DD 254 FCL Sponsorship</h4>
+            <p>Turnkey 32 CFR Part 117 KMP &amp; FOCI packet pre-assembled for rapid DCSA sponsorship.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Leadership -->
+    <!-- STAGE 04: Four-Founder KMP Tetrahedron (Hovering pivots the 3D Stage!) -->
     <section id="leadership" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <p class="eyebrow">Founding Leadership</p>
+          <p class="eyebrow">Stage 04 &bull; Founding Leadership &amp; KMP Structure</p>
           <h2>Four-Founder Senior Execution Model</h2>
-          <p>Every engagement is led and executed directly by our four U.S. citizen founding partners—eliminating junior handoffs and unnecessary prime overhead.</p>
+          <p>Hover over any founding partner card to orbit the live 3D KMP Tetrahedron toward their clearance vertex. Every contract is led directly by our four U.S. citizen founding partners.</p>
         </div>
         <div class="card-grid">
-          <article class="card reveal" style="--delay:0ms">
+          <article class="card tilt-card founder-card reveal" data-founder="0" style="--delay:0ms">
             <span class="badge">Secret Cleared</span>
             <h3>Fuwad Tufail</h3>
             <p class="role">Managing Partner &amp; Senior Management Official (SMO)</p>
             <p>Leads federal capture strategy, DoD/DHS infrastructure delivery, micro-purchase execution, and prime contractor alliances across Northern Virginia.</p>
           </article>
-          <article class="card reveal" style="--delay:70ms">
+          <article class="card tilt-card founder-card reveal" data-founder="1" style="--delay:70ms">
             <span class="badge">Top Secret Cleared</span>
             <h3>Nhan Ngyugen</h3>
             <p class="role">Founding Partner &amp; ITPSO / Technical Lead</p>
             <p>Directs enterprise cloud &amp; systems architecture, cleared field hardware operations, and AI capture automation pipelines.</p>
           </article>
-          <article class="card reveal" style="--delay:140ms">
+          <article class="card tilt-card founder-card reveal" data-founder="2" style="--delay:140ms">
             <span class="badge badge-gold">Top Secret / SCI Cleared</span>
             <h3>Ehson Ahmsa</h3>
             <p class="role">Founding Partner &amp; Facility Security Officer (FSO)</p>
             <p>Oversees cybersecurity engineering, FAR 52.204-21 / CMMC Level 1 &amp; NIST SP 800-171 compliance, OPSEC governance, and proposal QA.</p>
           </article>
-          <article class="card reveal" style="--delay:210ms">
+          <article class="card tilt-card founder-card reveal" data-founder="3" style="--delay:210ms">
             <span class="badge">Public Trust Cleared</span>
             <h3>Husam Tufail</h3>
             <p class="role">Founding Partner &amp; Operations / Finance Lead</p>
@@ -276,27 +333,28 @@
       </div>
     </section>
 
-    <!-- AI Agent Interoperability -->
-    <section id="agents" class="section section-alt">
+    <!-- STAGE 05: Three.js Mouse-Rippling 3D Zero-Trust Wave Terrain + AI Agent Interoperability -->
+    <section id="agents" class="section section-dark">
+      <canvas id="wave-canvas" aria-hidden="true"></canvas>
       <div class="container">
         <div class="section-header reveal">
-          <p class="eyebrow">AI Agent Interoperability</p>
-          <h2>Machine-Readable Endpoints for Autonomous Agents</h2>
-          <p>External procurement bots, prime capture tools, and AI coding agents (AGY, Claude Code, Codex) can ingest our verified contracting metadata directly:</p>
+          <p class="eyebrow">Stage 05 &bull; AI Agent Interoperability</p>
+          <h2>Machine-Readable Endpoints Over Zero-Trust Wave Architecture</h2>
+          <p>Procurement bots, prime capture systems, and AI coding agents (AGY, Claude Code, Codex) can query our structured federal contracting metadata directly:</p>
         </div>
 
-        <div class="card-grid" style="margin-bottom:1.6rem;">
-          <article class="card reveal" style="--delay:0ms">
+        <div class="card-grid" style="margin-bottom:1.75rem;">
+          <article class="card tilt-card reveal" style="--delay:0ms">
             <h3><code>/llms.txt</code></h3>
             <p>Token-efficient Markdown profile of Bastion's capabilities, NAICS/PSC codes, clearances, and teaming terms.</p>
             <a href="llms.txt">Inspect llms.txt &rarr;</a>
           </article>
-          <article class="card reveal" style="--delay:80ms">
+          <article class="card tilt-card reveal" style="--delay:80ms">
             <h3><code>/agent-manifest.json</code></h3>
             <p>Structured JSON schema containing entity identifiers, payment rails, leadership KMP roles, and API endpoints.</p>
             <a href="agent-manifest.json">Inspect agent-manifest.json &rarr;</a>
           </article>
-          <article class="card reveal" style="--delay:160ms">
+          <article class="card tilt-card reveal" style="--delay:160ms">
             <h3><code>Capability Statement</code></h3>
             <p>Download print-ready 1-page Federal PDF or machine-readable Markdown version for instant bid ingestion.</p>
             <a href="assets/capability-statement.pdf" download>1-Page PDF</a> &bull; <a href="docs/Bastion_Capability_Statement.md">Markdown &rarr;</a>
@@ -317,15 +375,15 @@
       </div>
     </section>
 
-    <!-- Contact & Teaming -->
+    <!-- STAGE 06: Comms Uplink Contact & Teaming -->
     <section id="contact" class="section">
       <div class="container form-grid">
         <div class="reveal">
-          <p class="eyebrow">Contact &amp; Teaming</p>
-          <h2 style="margin:0 0 0.75rem; color:var(--navy-900); font-size:1.95rem;">Partner With Bastion Tech Solutions LLC</h2>
-          <p style="color:var(--ink-500);">Reach our founding partners directly for federal RFQs, GPC micro-purchase quotes, Sources Sought responses, or cleared prime subcontracting across DC, Maryland, and Virginia. Response SLA: <strong>within 1 business day</strong>.</p>
+          <p class="eyebrow">Stage 06 &bull; Comms Uplink &amp; Teaming</p>
+          <h2 style="margin:0 0 0.75rem; color:#FFFFFF; font-size:2.1rem;">Partner With Bastion Tech Solutions LLC</h2>
+          <p style="color:var(--ink-300);">Reach our founding partners directly for federal RFQs, GPC micro-purchase quotes, Sources Sought responses, or cleared prime subcontracting across DC, Maryland, and Virginia. Response SLA: <strong style="color:#FFFFFF;">within 1 business day</strong>.</p>
           <ul class="contact-list">
-            <li><strong>Contracts &amp; RFQs:</strong> <code>contracts@bastiontechsolutions.com</code> <button class="copy-btn" type="button" data-copy="contracts@bastiontechsolutions.com" style="background:var(--surface-100); color:var(--navy-900); border-color:var(--border);">Copy</button></li>
+            <li><strong>Contracts &amp; RFQs:</strong> <code>contracts@bastiontechsolutions.com</code> <button class="copy-btn" type="button" data-copy="contracts@bastiontechsolutions.com">Copy</button></li>
             <li><strong>Prime Teaming:</strong> <code>capture@bastiontechsolutions.com</code></li>
             <li><strong>Billing &amp; GPC:</strong> <code>billing@bastiontechsolutions.com</code></li>
             <li><strong>Service Area:</strong> Washington, D.C. &bull; Northern Virginia &bull; Suburban Maryland</li>
@@ -357,12 +415,26 @@
             <label for="message">Opportunity / Scope Summary</label>
             <textarea id="message" name="message" rows="4" required placeholder="Solicitation #, NAICS, delivery timeline, or teaming scope..."></textarea>
           </div>
-          <button class="btn btn-primary" type="submit">Send Inquiry</button>
+          <button class="btn btn-primary btn-magnetic" type="submit">Transmit Inquiry</button>
           <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
+
+  <!-- Floating 3D WebGL Stage Telemetry Dock -->
+  <aside class="stage-hud mono" aria-label="3D Stage Navigation">
+    <div class="stage-dots">
+      <button class="stage-dot active" type="button" data-jump="#top" aria-label="Stage 1: Shield"></button>
+      <button class="stage-dot" type="button" data-jump="#services" aria-label="Stage 2: Matrix"></button>
+      <button class="stage-dot" type="button" data-jump="#govcon" aria-label="Stage 3: NCR Radar"></button>
+      <button class="stage-dot" type="button" data-jump="#leadership" aria-label="Stage 4: KMP Tetrahedron"></button>
+      <button class="stage-dot" type="button" data-jump="#agents" aria-label="Stage 5: Zero-Trust Wave"></button>
+      <button class="stage-dot" type="button" data-jump="#contact" aria-label="Stage 6: Comms Uplink"></button>
+    </div>
+    <span id="stage-hud-label" class="stage-label">01 // GEODESIC SHIELD</span>
+    <button id="hud-warp-btn" class="stage-warp-btn" type="button">WARP</button>
+  </aside>
 
   <footer class="site-footer">
     <div class="container footer-grid">
@@ -379,5 +451,6 @@
     </div>
   </footer>
   <script src="main.js" defer></script>
+  <script type="module" src="three-scenes.js"></script>
 </body>
 </html>
