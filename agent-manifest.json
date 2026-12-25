@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.1.0",
+  "organization": {
+    "legal_name": "Bastion Tech Solutions LLC",
+    "state_of_incorporation": "Virginia",
+    "service_region": ["Washington, D.C.", "Virginia", "Maryland", "United States"],
+    "business_type": "Small Business (For-Profit LLC)",
+    "uei": "[INSERT_UEI]",
+    "cage_code": "[INSERT_CAGE]",
+    "gpc_accepted": true,
+    "section_889_compliant": true,
+    "payment_portals": [
+      "SAM.gov EFT",
+      "DoD PIEE / WAWF",
+      "Treasury IPP",
+      "GPC Level 2/3"
+    ],
+    "state_and_subcontract_portals": [
+      "Virginia eVA",
+      "Maryland eMMA",
+      "DC OCP",
+      "SBA SubNet"
+    ]
+  },
+  "naics_codes": [
+    {"code": "541513", "title": "Computer Facilities Management Services", "primary": true, "sba_size_usd_millions": 34.0},
+    {"code": "541512", "title": "Computer Systems Design Services", "primary": false, "sba_size_usd_millions": 34.0},
+    {"code": "541519", "title": "Other Computer Related Services", "primary": false, "sba_size_usd_millions": 34.0},
+    {"code": "811210", "title": "Electronic and Precision Equipment Repair and Maintenance", "primary": false, "sba_size_usd_millions": 34.0}
+  ],
+  "psc_codes": ["DD01", "DE01", "DJ01", "DJ10", "DA01", "DC01", "DF01", "DH01", "7A21", "7B20", "7B22"],
+  "capabilities": [
+    "Managed IT Services (MSP) & 24/7 Service Desk",
+    "Cloud Architecture & Administration (Azure, AWS, M365, Linux)",
+    "Enterprise Network Engineering & Zero Trust Hardening",
+    "Cybersecurity Operations & FAR 52.204-21 / CMMC Level 1 / NIST SP 800-171 Alignment",
+    "Software Sustainment & AI-Accelerated Workflow Automation",
+    "Cleared On-Site Hardware Refresh, Component Repair & DMV Field Dispatch"
+  ],
+  "leadership": [
+    {"name": "Fuwad Tufail", "role": "Managing Partner & SMO", "clearance_tier": "Secret"},
+    {"name": "Nhan Ngyugen", "role": "Founding Partner & ITPSO / Technical Lead", "clearance_tier": "Top Secret"},
+    {"name": "Ehson Ahmsa", "role": "Founding Partner & FSO / Compliance Lead", "clearance_tier": "Top Secret/SCI"},
+    {"name": "Husam Tufail", "role": "Founding Partner & Operations / Finance Lead", "clearance_tier": "Public Trust"}
+  ],
+  "security_posture": {
+    "us_citizen_owned": true,
+    "facility_clearance_active": false,
+    "fcl_sponsorship_ready": true,
+    "nispom_kmp_structured": true
+  },
+  "endpoints": {
+    "website": "https://bastiontechsolutions.com/",
+    "llms_txt": "https://bastiontechsolutions.com/llms.txt",
+    "agent_manifest": "https://bastiontechsolutions.com/agent-manifest.json",
+    "capability_statement_pdf": "https://bastiontechsolutions.com/assets/capability-statement.pdf",
+    "capability_statement_md": "https://bastiontechsolutions.com/docs/Bastion_Capability_Statement.md",
+    "contact_contracts": "contracts@bastiontechsolutions.com",
+    "contact_capture": "capture@bastiontechsolutions.com",
+    "contact_billing": "billing@bastiontechsolutions.com"
+  }
+}

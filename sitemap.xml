@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://bastiontechsolutions.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://bastiontechsolutions.com/services.html</loc><priority>0.9</priority></url>
+  <url><loc>https://bastiontechsolutions.com/govcon.html</loc><priority>0.9</priority></url>
+  <url><loc>https://bastiontechsolutions.com/leadership.html</loc><priority>0.8</priority></url>
+  <url><loc>https://bastiontechsolutions.com/contact.html</loc><priority>0.8</priority></url>
+  <url><loc>https://bastiontechsolutions.com/llms.txt</loc><priority>0.8</priority></url>
+  <url><loc>https://bastiontechsolutions.com/agent-manifest.json</loc><priority>0.8</priority></url>
+  <url><loc>https://bastiontechsolutions.com/docs/Bastion_Capability_Statement.md</loc><priority>0.7</priority></url>
+</urlset>
