@@ -1,158 +1,156 @@
 /**
- * Bastion Tech Solutions LLC — Tactile Procedural Three.js Circuit Sphere
- * Inspired by industrial basalt/anodized charcoal metalwork with engraved orthogonal
- * circuit channels and scroll-driven burnt-copper energy illumination (#d07033).
- * Zero external CDN or asset dependencies — 100% self-hosted Three.js + procedural PBR textures.
+ * Bastion Tech Solutions LLC — Tactical 3D Cyber-Earth Globe
+ * Procedural PBR equirectangular continent map (albedo, bump, glowing phosphor green
+ * coastlines & tactical dot matrix), 3D lat/lon node beacons centered on Washington D.C. (DMV),
+ * elevated geodesic telemetry arcs with live packets, and scroll-choreographed camera motion.
+ * 100% self-hosted Three.js — zero external CDN or texture dependencies.
  */
 import * as THREE from "./assets/vendor/three.module.min.js";
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function generateCircuitTextures() {
+// Stylized accurate continent polygons in [lon, lat] degrees
+const CONTINENTS = [
+  // North America
+  [[-168,66],[-162,60],[-150,60],[-138,59],[-130,54],[-125,49],[-124,40],[-117,32],[-110,24],[-105,20],[-97,18],[-90,15],[-84,10],[-78,9],[-82,15],[-88,21],[-97,22],[-97,26],[-90,29],[-82,25],[-80,31],[-75,35],[-74,40],[-70,42],[-65,45],[-60,47],[-55,52],[-64,59],[-78,62],[-82,68],[-96,70],[-115,70],[-135,70],[-156,71],[-166,69]],
+  // Greenland
+  [[-52,60],[-42,60],[-34,68],[-20,76],[-22,82],[-42,83],[-62,80],[-60,72],[-54,66]],
+  // South America
+  [[-80,9],[-74,11],[-62,10],[-50,2],[-35,-6],[-38,-15],[-42,-23],[-52,-33],[-62,-40],[-67,-54],[-73,-52],[-74,-42],[-71,-30],[-71,-18],[-81,-5],[-79,2]],
+  // Europe
+  [[-9,37],[-9,43],[-2,43],[-5,48],[2,51],[8,54],[10,58],[5,62],[14,68],[28,71],[42,67],[58,69],[60,55],[46,46],[38,44],[29,41],[24,38],[16,40],[12,44],[5,43],[-1,38],[-5,36]],
+  // UK & Ireland
+  [[-6,50],[-1,51],[1,53],[-2,58],[-6,57],[-5,53]],
+  // Africa
+  [[-17,15],[-12,28],[-5,35],[10,37],[15,32],[25,31],[33,31],[42,12],[51,11],[41,-2],[40,-15],[33,-26],[20,-35],[15,-28],[12,-14],[9,-1],[4,5],[-8,5],[-15,10]],
+  // Madagascar
+  [[44,-25],[47,-25],[50,-15],[48,-12],[44,-18]],
+  // Asia
+  [[28,41],[36,37],[35,31],[44,13],[58,22],[66,25],[72,21],[77,8],[82,16],[88,22],[96,17],[101,3],[104,10],[109,13],[108,21],[118,24],[122,31],[120,38],[127,36],[130,42],[138,48],[142,56],[162,60],[176,66],[160,70],[135,72],[105,76],[80,73],[62,70],[58,55],[48,46],[38,44]],
+  // Japan
+  [[130,31],[136,34],[141,38],[145,44],[141,45],[138,39],[132,34]],
+  // Indonesia / Sumatra / Java / Borneo
+  [[96,5],[104,-5],[114,-8],[118,-8],[112,-6],[104,-2],[98,2]],
+  [[109,1],[117,5],[118,-2],[112,-3]],
+  // Australia
+  [[114,-22],[122,-17],[131,-12],[136,-15],[142,-11],[149,-20],[153,-28],[150,-37],[140,-38],[132,-32],[122,-34],[115,-34],[113,-26]],
+  // New Zealand
+  [[167,-46],[174,-41],[178,-37],[174,-35],[172,-41],[166,-45]],
+];
+
+function lonLatToXY(lon, lat, W, H) {
+  const x = ((lon + 180) / 360) * W;
+  const y = ((90 - lat) / 180) * H;
+  return [x, y];
+}
+
+function latLonToVec3(lat, lon, r) {
+  const phi = THREE.MathUtils.degToRad(90 - lat);
+  const theta = THREE.MathUtils.degToRad(lon + 180);
+  return new THREE.Vector3(
+    -r * Math.sin(phi) * Math.cos(theta),
+    r * Math.cos(phi),
+    r * Math.sin(phi) * Math.sin(theta)
+  );
+}
+
+function generateGlobeTextures() {
   const W = 2048;
   const H = 1024;
 
   const albedoC = document.createElement("canvas");
   const bumpC = document.createElement("canvas");
-  const roughC = document.createElement("canvas");
   const emissiveC = document.createElement("canvas");
-  [albedoC, bumpC, roughC, emissiveC].forEach((c) => {
+  [albedoC, bumpC, emissiveC].forEach((c) => {
     c.width = W;
     c.height = H;
   });
 
   const aCtx = albedoC.getContext("2d");
   const bCtx = bumpC.getContext("2d");
-  const rCtx = roughC.getContext("2d");
   const eCtx = emissiveC.getContext("2d");
 
-  // 1. Matte anodized basalt-graphite base + subtle surface mottling
-  aCtx.fillStyle = "#2b2b2f";
+  // 1. Deep matte obsidian ocean
+  aCtx.fillStyle = "#0e1311";
   aCtx.fillRect(0, 0, W, H);
-  bCtx.fillStyle = "#909090";
+  bCtx.fillStyle = "#505050";
   bCtx.fillRect(0, 0, W, H);
-  rCtx.fillStyle = "#d8d8d8"; // matte ~0.85 roughness
-  rCtx.fillRect(0, 0, W, H);
   eCtx.fillStyle = "#000000";
   eCtx.fillRect(0, 0, W, H);
 
-  // Subtle organic slate mottling patches
-  let seed = 4219;
-  const rand = () => {
-    seed = (seed * 16807) % 2147483647;
-    return (seed - 1) / 2147483646;
-  };
-  for (let i = 0; i < 420; i++) {
-    const x = rand() * W;
-    const y = rand() * H;
-    const rad = 24 + rand() * 110;
-    const shade = Math.floor(34 + rand() * 20);
-    const g = aCtx.createRadialGradient(x, y, 0, x, y, rad);
-    g.addColorStop(0, `rgba(${shade}, ${shade}, ${shade + 2}, 0.24)`);
-    g.addColorStop(1, "rgba(0,0,0,0)");
-    aCtx.fillStyle = g;
-    aCtx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
-
-    const bShade = Math.floor(132 + rand() * 26);
-    bCtx.fillStyle = `rgba(${bShade},${bShade},${bShade},0.16)`;
-    bCtx.beginPath();
-    bCtx.arc(x, y, rad * 0.55, 0, Math.PI * 2);
-    bCtx.fill();
+  // 2. Tactical Lat/Lon Graticule Grid (every 15 deg)
+  aCtx.strokeStyle = "rgba(57, 255, 136, 0.08)";
+  aCtx.lineWidth = 1.2;
+  eCtx.strokeStyle = "rgba(34, 197, 94, 0.14)";
+  eCtx.lineWidth = 1;
+  for (let lon = -180; lon <= 180; lon += 15) {
+    const [x] = lonLatToXY(lon, 0, W, H);
+    aCtx.beginPath(); aCtx.moveTo(x, 0); aCtx.lineTo(x, H); aCtx.stroke();
+    eCtx.beginPath(); eCtx.moveTo(x, 0); eCtx.lineTo(x, H); eCtx.stroke();
+  }
+  for (let lat = -75; lat <= 75; lat += 15) {
+    const [, y] = lonLatToXY(0, lat, W, H);
+    aCtx.beginPath(); aCtx.moveTo(0, y); aCtx.lineTo(W, y); aCtx.stroke();
+    eCtx.beginPath(); eCtx.moveTo(0, y); eCtx.lineTo(W, y); eCtx.stroke();
   }
 
-  // 2. Faint machined latitude/longitude architectural panel seams
-  aCtx.strokeStyle = "rgba(255,255,255,0.055)";
-  aCtx.lineWidth = 1.5;
-  bCtx.strokeStyle = "#626262";
-  bCtx.lineWidth = 2;
-  for (let gx = 0; gx < W; gx += 256) {
-    aCtx.beginPath(); aCtx.moveTo(gx, 0); aCtx.lineTo(gx, H); aCtx.stroke();
-    bCtx.beginPath(); bCtx.moveTo(gx, 0); bCtx.lineTo(gx, H); bCtx.stroke();
-  }
-  for (let gy = 128; gy < H; gy += 128) {
-    aCtx.beginPath(); aCtx.moveTo(0, gy); aCtx.lineTo(W, gy); aCtx.stroke();
-    bCtx.beginPath(); bCtx.moveTo(0, gy); bCtx.lineTo(W, gy); bCtx.stroke();
-  }
-
-  // 3. Engraved Orthogonal Circuit Crosses, Traces & Machined Metallic Terminal Pads
-  const padCenters = [];
-  const clusters = 34;
-
-  for (let c = 0; c < clusters; c++) {
-    const cx = Math.floor(80 + rand() * (W - 160));
-    const cy = Math.floor(110 + rand() * (H - 220));
-    const armL = Math.floor(60 + rand() * 190);
-    const armR = Math.floor(60 + rand() * 190);
-    const armU = Math.floor(45 + rand() * 130);
-    const armD = Math.floor(45 + rand() * 130);
-
-    const segs = [
-      [cx - armL, cy, cx + armR, cy],
-      [cx, cy - armU, cx, cy + armD],
-    ];
-    // Optional elbow branch
-    if (rand() > 0.35) {
-      const bx = cx + armR;
-      const by = cy + (rand() > 0.5 ? 1 : -1) * Math.floor(55 + rand() * 110);
-      segs.push([bx, cy, bx, by]);
-      padCenters.push([bx, by, 7 + rand() * 6]);
-    }
-
-    padCenters.push(
-      [cx, cy, 8 + rand() * 5],
-      [cx - armL, cy, 6 + rand() * 5],
-      [cx + armR, cy, 6 + rand() * 5],
-      [cx, cy - armU, 6 + rand() * 5],
-      [cx, cy + armD, 6 + rand() * 5]
-    );
-
-    segs.forEach(([x1, y1, x2, y2]) => {
-      // Recessed dark channel on albedo
-      aCtx.strokeStyle = "#141416";
-      aCtx.lineWidth = 4;
-      aCtx.beginPath(); aCtx.moveTo(x1, y1); aCtx.lineTo(x2, y2); aCtx.stroke();
-
-      // Deep engraving on bump
-      bCtx.strokeStyle = "#181818";
-      bCtx.lineWidth = 5;
-      bCtx.beginPath(); bCtx.moveTo(x1, y1); bCtx.lineTo(x2, y2); bCtx.stroke();
-
-      // Glossy channel edge on roughness
-      rCtx.strokeStyle = "#525252";
-      rCtx.lineWidth = 4;
-      rCtx.beginPath(); rCtx.moveTo(x1, y1); rCtx.lineTo(x2, y2); rCtx.stroke();
-
-      // Burnt copper trace on emissive map
-      eCtx.strokeStyle = "#d97536";
-      eCtx.lineWidth = 3.5;
-      eCtx.beginPath(); eCtx.moveTo(x1, y1); eCtx.lineTo(x2, y2); eCtx.stroke();
+  // 3. Draw raised landmass silhouettes + phosphor green coastlines
+  const drawPolygons = (ctx) => {
+    ctx.beginPath();
+    CONTINENTS.forEach((poly) => {
+      poly.forEach(([lon, lat], i) => {
+        const [x, y] = lonLatToXY(lon, lat, W, H);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
     });
+  };
+
+  // Fill land on albedo & bump
+  aCtx.save();
+  drawPolygons(aCtx);
+  aCtx.fillStyle = "#1a2821";
+  aCtx.fill();
+  aCtx.clip();
+
+  // Tactical matrix dots clipped strictly inside continents!
+  aCtx.fillStyle = "rgba(57, 255, 136, 0.28)";
+  for (let y = 10; y < H; y += 12) {
+    for (let x = 10; x < W; x += 12) {
+      aCtx.fillRect(x, y, 2.5, 2.5);
+    }
   }
+  aCtx.restore();
 
-  // Draw circular terminal pads (polished brass/metal look in roughness + warm copper emissive)
-  padCenters.forEach(([px, py, pr]) => {
-    aCtx.fillStyle = "#181615";
-    aCtx.beginPath(); aCtx.arc(px, py, pr + 2, 0, Math.PI * 2); aCtx.fill();
-    aCtx.fillStyle = "#564336";
-    aCtx.beginPath(); aCtx.arc(px, py, pr * 0.72, 0, Math.PI * 2); aCtx.fill();
+  // Raised continent relief on bump map
+  bCtx.save();
+  drawPolygons(bCtx);
+  bCtx.fillStyle = "#d4d4d4";
+  bCtx.fill();
+  bCtx.strokeStyle = "#ffffff";
+  bCtx.lineWidth = 3;
+  bCtx.stroke();
+  bCtx.restore();
 
-    bCtx.fillStyle = "#121212";
-    bCtx.beginPath(); bCtx.arc(px, py, pr + 2, 0, Math.PI * 2); bCtx.fill();
-    bCtx.fillStyle = "#b8b8b8";
-    bCtx.beginPath(); bCtx.arc(px, py, pr * 0.65, 0, Math.PI * 2); bCtx.fill();
-
-    // High-gloss metallic reflection on pads so rim light glints sharply
-    rCtx.fillStyle = "#202020";
-    rCtx.beginPath(); rCtx.arc(px, py, pr, 0, Math.PI * 2); rCtx.fill();
-
-    // Copper pad glow
-    const eg = eCtx.createRadialGradient(px, py, 0, px, py, pr * 1.45);
-    eg.addColorStop(0, "#ffb074");
-    eg.addColorStop(0.55, "#d07033");
-    eg.addColorStop(1, "rgba(0,0,0,0)");
-    eCtx.fillStyle = eg;
-    eCtx.beginPath(); eCtx.arc(px, py, pr * 1.45, 0, Math.PI * 2); eCtx.fill();
-  });
+  // Glowing phosphor green coastlines & clipped matrix on emissive map
+  eCtx.save();
+  drawPolygons(eCtx);
+  eCtx.fillStyle = "rgba(34, 197, 94, 0.24)";
+  eCtx.fill();
+  eCtx.save();
+  eCtx.clip();
+  eCtx.fillStyle = "rgba(57, 255, 136, 0.62)";
+  for (let y = 8; y < H; y += 12) {
+    for (let x = 8; x < W; x += 12) {
+      eCtx.fillRect(x, y, 3.0, 3.0);
+    }
+  }
+  eCtx.restore();
+  eCtx.strokeStyle = "#39ff88";
+  eCtx.lineWidth = 4.2;
+  eCtx.stroke();
+  eCtx.restore();
 
   const makeTex = (canvas, isColor = false) => {
     const tex = new THREE.CanvasTexture(canvas);
@@ -167,12 +165,11 @@ function generateCircuitTextures() {
   return {
     map: makeTex(albedoC, true),
     bumpMap: makeTex(bumpC, false),
-    roughnessMap: makeTex(roughC, false),
     emissiveMap: makeTex(emissiveC, true),
   };
 }
 
-function initSphereStage() {
+function initCyberGlobe() {
   const canvas = document.getElementById("stage-canvas");
   if (!canvas) return;
 
@@ -196,60 +193,124 @@ function initSphereStage() {
   const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 60);
   camera.position.set(0, 0, 7.6);
 
-  // Studio 3-point lighting matching industrial dark metalwork
-  const ambient = new THREE.AmbientLight(0xffffff, 0.55);
-  scene.add(ambient);
-
-  const keyLight = new THREE.DirectionalLight(0xfff1e0, 2.6);
-  keyLight.position.set(4.5, 5.2, 6.2);
+  // Studio + cyber rim lighting
+  scene.add(new THREE.AmbientLight(0xdcfce7, 0.55));
+  const keyLight = new THREE.DirectionalLight(0xeafff2, 2.1);
+  keyLight.position.set(4.5, 5.0, 6.0);
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0xd07033, 2.2);
-  rimLight.position.set(-5.5, -2.8, 3.2);
+  const rimLight = new THREE.DirectionalLight(0x39ff88, 2.2);
+  rimLight.position.set(-5.2, -2.5, 3.2);
   scene.add(rimLight);
 
-  const topSpec = new THREE.PointLight(0xffd2a6, 6.5, 18);
-  topSpec.position.set(2.2, 2.6, 4.4);
-  scene.add(topSpec);
+  const globeRoot = new THREE.Group();
+  scene.add(globeRoot);
 
-  // Build textured engraved sphere
-  const textures = generateCircuitTextures();
-  const sphereGeo = new THREE.SphereGeometry(2.38, 72, 72);
-  const sphereMat = new THREE.MeshStandardMaterial({
+  const R = 2.34;
+  const textures = generateGlobeTextures();
+  const globeGeo = new THREE.SphereGeometry(R, 72, 72);
+  const globeMat = new THREE.MeshStandardMaterial({
     map: textures.map,
     bumpMap: textures.bumpMap,
-    bumpScale: 0.055,
-    roughnessMap: textures.roughnessMap,
-    roughness: 0.92,
-    metalness: 0.62,
-    emissive: new THREE.Color(0xffb978),
+    bumpScale: 0.045,
+    roughness: 0.82,
+    metalness: 0.35,
+    emissive: new THREE.Color(0x39ff88),
     emissiveMap: textures.emissiveMap,
-    emissiveIntensity: 0.14,
+    emissiveIntensity: 0.52,
+  });
+  const globeMesh = new THREE.Mesh(globeGeo, globeMat);
+  globeRoot.add(globeMesh);
+
+  // Subtle outer wireframe geodesic shell
+  const wireMesh = new THREE.LineSegments(
+    new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(R * 1.032, 2)),
+    new THREE.LineBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.1 })
+  );
+  globeRoot.add(wireMesh);
+
+  // Tilted orbital satellite telemetry ring
+  const orbitRing = new THREE.Mesh(
+    new THREE.TorusGeometry(R * 1.24, 0.008, 8, 140),
+    new THREE.MeshBasicMaterial({ color: 0x39ff88, transparent: true, opacity: 0.28 })
+  );
+  orbitRing.rotation.set(Math.PI * 0.42, 0.22, 0);
+  globeRoot.add(orbitRing);
+
+  // Strategic nodes (DMV HQ + Defense / Global Relay Points)
+  const NODES = [
+    { name: "DMV_HQ", lat: 38.9, lon: -77.0, primary: true },
+    { name: "NORFOLK", lat: 36.85, lon: -76.28 },
+    { name: "COLORADO", lat: 38.83, lon: -104.82 },
+    { name: "SAN_DIEGO", lat: 32.71, lon: -117.16 },
+    { name: "LONDON", lat: 51.5, lon: -0.12 },
+    { name: "FRANKFURT", lat: 50.11, lon: 8.68 },
+    { name: "TOKYO", lat: 35.68, lon: 139.69 },
+    { name: "HONOLULU", lat: 21.3, lon: -157.85 },
+  ];
+
+  const nodeVecs = NODES.map((n) => latLonToVec3(n.lat, n.lon, R * 1.01));
+  let hqPulseRing = null;
+
+  NODES.forEach((n, idx) => {
+    const pos = nodeVecs[idx];
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(n.primary ? 0.055 : 0.032, 12, 12),
+      new THREE.MeshBasicMaterial({ color: n.primary ? 0xbbf7d0 : 0x39ff88 })
+    );
+    dot.position.copy(pos);
+    globeRoot.add(dot);
+
+    if (n.primary) {
+      hqPulseRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.07, 0.1, 32),
+        new THREE.MeshBasicMaterial({ color: 0x39ff88, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+      );
+      hqPulseRing.position.copy(pos.clone().multiplyScalar(1.015));
+      hqPulseRing.lookAt(pos.clone().multiplyScalar(2));
+      globeRoot.add(hqPulseRing);
+    }
   });
 
-  const sphere = new THREE.Mesh(sphereGeo, sphereMat);
-  scene.add(sphere);
+  // Geodesic telemetry arcs radiating from DMV HQ (index 0)
+  const packets = [];
+  for (let i = 1; i < nodeVecs.length; i++) {
+    const start = nodeVecs[0];
+    const end = nodeVecs[i];
+    const dist = start.distanceTo(end);
+    const mid = start.clone().add(end).multiplyScalar(0.5).normalize().multiplyScalar(R + Math.min(1.05, dist * 0.28));
+    const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
+    const arcGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(44));
+    const arcLine = new THREE.Line(
+      arcGeo,
+      new THREE.LineBasicMaterial({ color: 0x39ff88, transparent: true, opacity: 0.72 })
+    );
+    globeRoot.add(arcLine);
 
-  // Subtle ambient warm copper halo ring tucked behind the sphere
-  const haloGeo = new THREE.RingGeometry(2.42, 2.45, 96);
-  const haloMat = new THREE.MeshBasicMaterial({
-    color: 0xd07033,
-    transparent: true,
-    opacity: 0.09,
-    side: THREE.DoubleSide,
-  });
-  const halo = new THREE.Mesh(haloGeo, haloMat);
-  halo.position.z = -0.6;
+    const pkt = new THREE.Mesh(
+      new THREE.SphereGeometry(0.032, 10, 10),
+      new THREE.MeshBasicMaterial({ color: 0xdcfce7 })
+    );
+    globeRoot.add(pkt);
+    packets.push({ mesh: pkt, curve, offset: i * 0.14 });
+  }
+
+  // Thin atmospheric outer ring behind globe
+  const halo = new THREE.Mesh(
+    new THREE.RingGeometry(R * 1.03, R * 1.055, 96),
+    new THREE.MeshBasicMaterial({ color: 0x39ff88, transparent: true, opacity: 0.14, side: THREE.DoubleSide })
+  );
+  halo.position.z = -0.5;
   scene.add(halo);
 
   // Scroll keyframes: [scrollRatio, x, y, scale, emissiveIntensity]
   const KEYS = [
-    [0.0, 1.35, -0.45, 1.08, 0.12],  // Hero: right-offset dark basalt
-    [0.14, 0.08, -0.05, 1.18, 1.32], // Who We Serve: centered + circuits ignite copper!
-    [0.34, 0.12, -0.48, 1.06, 0.45], // What We Deliver: tucked beneath horizontal showcase
-    [0.56, -1.35, 0.05, 0.98, 0.95], // Sectors & Process: left-offset glowing
-    [0.78, 1.25, -0.1, 1.02, 0.35],  // GovCon & Security: right-offset subtle glint
-    [1.0, 0.85, -0.35, 1.12, 1.05],  // Contact: warm copper close
+    [0.0, 1.35, -0.35, 1.08, 0.85],  // Hero: right-offset showing North America / DMV
+    [0.16, 0.08, -0.05, 1.16, 1.35], // Who We Serve: centered + bright phosphor matrix
+    [0.36, 0.1, -0.45, 1.04, 0.82],  // What We Deliver: tucked beneath horizontal panels
+    [0.58, -1.32, 0.04, 0.98, 1.15], // Sectors & Process: left-offset
+    [0.78, 1.22, -0.08, 1.02, 0.85], // GovCon & Security: right-offset
+    [1.0, 0.88, -0.3, 1.1, 1.25],    // Contact: glowing global uplink
   ];
 
   function sampleKeyframes(r) {
@@ -291,6 +352,8 @@ function initSphereStage() {
   resize();
   window.addEventListener("resize", resize);
 
+  // Initial Y rotation puts Washington D.C. / North America facing front-left
+  const BASE_ROT_Y = -0.35;
   let smoothScroll = 0;
   const clock = new THREE.Clock();
 
@@ -313,26 +376,32 @@ function initSphereStage() {
     const targetY = desktop ? kf.y : -0.75;
     const targetScale = desktop ? kf.scale : 0.72;
 
-    sphere.position.x += (targetX - sphere.position.x) * 0.08;
-    sphere.position.y += (targetY - sphere.position.y) * 0.08;
-    sphere.scale.setScalar(sphere.scale.x + (targetScale - sphere.scale.x) * 0.08);
+    globeRoot.position.x += (targetX - globeRoot.position.x) * 0.08;
+    globeRoot.position.y += (targetY - globeRoot.position.y) * 0.08;
+    globeRoot.scale.setScalar(globeRoot.scale.x + (targetScale - globeRoot.scale.x) * 0.08);
 
-    // Continuous smooth rotation + scroll spin + pointer tilt
-    sphere.rotation.y = t * 0.095 + smoothScroll * Math.PI * 2.4 + pointer.x * 0.35;
-    sphere.rotation.x = 0.22 + smoothScroll * 0.85 + pointer.y * 0.22;
+    globeRoot.rotation.y = BASE_ROT_Y + t * 0.11 + smoothScroll * Math.PI * 2.1 + pointer.x * 0.32;
+    globeRoot.rotation.x = 0.28 + Math.sin(smoothScroll * Math.PI) * 0.22 + pointer.y * 0.2;
 
-    // Modulate copper circuit illumination
-    const pulse = Math.sin(t * 1.4) * 0.08;
-    sphereMat.emissiveIntensity += (kf.emissive + pulse - sphereMat.emissiveIntensity) * 0.08;
+    orbitRing.rotation.z = t * 0.18;
 
-    // Glint specular highlight across machined pads as pointer moves
-    topSpec.position.x = 2.2 + pointer.x * 2.4;
-    topSpec.position.y = 2.4 - pointer.y * 1.8;
+    if (hqPulseRing) {
+      const p = (t * 0.75) % 1;
+      hqPulseRing.scale.setScalar(1 + p * 2.6);
+      hqPulseRing.material.opacity = (1 - p) * 0.85;
+    }
 
-    halo.position.x = sphere.position.x;
-    halo.position.y = sphere.position.y;
-    halo.scale.setScalar(sphere.scale.x * 1.04);
-    haloMat.opacity = 0.04 + kf.emissive * 0.08;
+    packets.forEach((pk) => {
+      const u = (t * 0.34 + pk.offset) % 1;
+      pk.mesh.position.copy(pk.curve.getPointAt(u));
+    });
+
+    const pulse = Math.sin(t * 1.6) * 0.07;
+    globeMat.emissiveIntensity += (kf.emissive + pulse - globeMat.emissiveIntensity) * 0.08;
+
+    halo.position.x = globeRoot.position.x;
+    halo.position.y = globeRoot.position.y;
+    halo.scale.setScalar(globeRoot.scale.x * 1.03);
 
     renderer.render(scene, camera);
   }
@@ -340,4 +409,4 @@ function initSphereStage() {
   animate();
 }
 
-initSphereStage();
+initCyberGlobe();

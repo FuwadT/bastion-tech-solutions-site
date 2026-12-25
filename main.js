@@ -1,24 +1,24 @@
 document.addEventListener("DOMContentLoaded", () => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // 1. Sleek Percentage Preloader (fast, non-blocking)
+  // 1. Terminal Boot Preloader (fast, non-blocking)
   const preloader = document.getElementById("preloader");
   const prePct = document.getElementById("preloader-pct");
   if (preloader && !reducedMotion) {
     let pct = 0;
     const step = setInterval(() => {
-      pct = Math.min(100, pct + Math.floor(14 + Math.random() * 20));
-      if (prePct) prePct.textContent = `${pct}%`;
+      pct = Math.min(100, pct + Math.floor(16 + Math.random() * 20));
+      if (prePct) prePct.textContent = `[BOOT] INIT_GLOBE :: ${pct}%`;
       if (pct >= 100) {
         clearInterval(step);
-        setTimeout(() => preloader.classList.add("done"), 140);
+        setTimeout(() => preloader.classList.add("done"), 130);
       }
-    }, 55);
+    }, 50);
   } else if (preloader) {
     preloader.classList.add("done");
   }
 
-  // 2. Right-edge Copper Scroll Progress Rail + Watermark Parallax + Horizontal Capability Scrub
+  // 2. Right-edge Phosphor Scroll Rail + Watermark Parallax + Horizontal Capability Scrub
   const railFill = document.getElementById("scroll-rail-fill");
   const watermarks = Array.from(document.querySelectorAll(".watermark[data-parallax]"));
   const hSection = document.querySelector(".hscroll-section");
@@ -27,10 +27,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const capPills = Array.from(document.querySelectorAll(".hscroll-pill"));
 
   const CAP_WATERMARKS = [
-    'MANAGED<br /><span class="wm-copper">SYSTEMS</span>',
-    'CLOUD &amp;<br /><span class="wm-copper">NETWORK</span>',
-    'CYBER<br /><span class="wm-copper">HARDENING</span>',
-    'DMV FIELD<br /><span class="wm-copper">HARDWARE</span>',
+    'MANAGED<br /><span class="wm-green">SYSTEMS</span>',
+    'CLOUD &amp;<br /><span class="wm-green">NETWORK</span>',
+    'CYBER<br /><span class="wm-green">HARDENING</span>',
+    'DMV FIELD<br /><span class="wm-green">HARDWARE</span>',
   ];
   let lastCapIdx = 0;
 
@@ -50,7 +50,6 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Horizontal scrub of the 4 Capability panels on desktop
     if (hSection && hTrack && window.innerWidth > 1024) {
       const rect = hSection.getBoundingClientRect();
       const totalScrollable = Math.max(1, hSection.offsetHeight - window.innerHeight);
@@ -70,7 +69,6 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", onScroll);
   onScroll();
 
-  // Direct click jump on capability pills
   capPills.forEach((pill) => {
     pill.addEventListener("click", () => {
       const idx = Number(pill.dataset.capIdx || 0);
@@ -82,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 3. Full-Screen Architectural Menu Overlay
+  // 3. Full-Screen Terminal Menu Overlay
   const menuBtn = document.getElementById("menu-toggle");
   const navOverlay = document.getElementById("nav-overlay");
   if (menuBtn && navOverlay) {
@@ -101,14 +99,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 4. Rotating Hero Capability Ticker (exact GalTech cadence)
+  // 4. Rotating Terminal Command Ticker
   const ticker = document.getElementById("hero-ticker");
   if (ticker && !reducedMotion) {
     const labels = [
-      "MANAGED IT SERVICES",
-      "CLOUD & NETWORK SYSTEMS",
-      "CYBERSECURITY & CMMC L1",
-      "CLEARED DMV HARDWARE OPS",
+      "MANAGED_IT_SERVICES --NAICS=541513",
+      "CLOUD_AND_NETWORK_ENG --NAICS=541512",
+      "CYBER_HARDENING_CMMC_L1 --NAICS=541519",
+      "DMV_CLEARED_FIELD_OPS --NAICS=811210",
     ];
     let i = 0;
     setInterval(() => {
@@ -117,11 +115,39 @@ document.addEventListener("DOMContentLoaded", () => {
         i = (i + 1) % labels.length;
         ticker.textContent = labels[i];
         ticker.classList.remove("fading");
-      }, 300);
-    }, 3200);
+      }, 260);
+    }, 3100);
   }
 
-  // 5. Progressive Scroll Reveal
+  // 5. Cyber Character-Scramble Hover Effect on Bracket Buttons
+  if (!reducedMotion) {
+    const glyphSet = "01abcdef#$%/_-=+";
+    document.querySelectorAll(".scramble-btn .b-inner").forEach((el) => {
+      const orig = el.textContent;
+      let timer = null;
+      el.parentElement.addEventListener("mouseenter", () => {
+        let frame = 0;
+        clearInterval(timer);
+        timer = setInterval(() => {
+          frame += 2;
+          el.textContent = orig
+            .split("")
+            .map((ch, idx) => (idx < frame || ch === " " ? ch : glyphSet[Math.floor(Math.random() * glyphSet.length)]))
+            .join("");
+          if (frame >= orig.length) {
+            el.textContent = orig;
+            clearInterval(timer);
+          }
+        }, 20);
+      });
+      el.parentElement.addEventListener("mouseleave", () => {
+        clearInterval(timer);
+        el.textContent = orig;
+      });
+    });
+  }
+
+  // 6. Progressive Scroll Reveal
   const revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && revealEls.length && !reducedMotion) {
     revealEls.forEach((el) => {
@@ -146,7 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
     revealEls.forEach((el) => el.classList.add("in-view"));
   }
 
-  // 6. FAQ Accordion
+  // 7. FAQ Accordion
   document.querySelectorAll(".faq-item").forEach((item) => {
     const btn = item.querySelector(".faq-q");
     const panel = item.querySelector(".faq-a");
@@ -167,7 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 7. Toast & One-Click Copy
+  // 8. Toast & One-Click Copy
   let toastEl = document.querySelector(".toast");
   if (!toastEl) {
     toastEl = document.createElement("div");
@@ -189,14 +215,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const val = btn.getAttribute("data-copy") || "";
       try {
         await navigator.clipboard.writeText(val);
-        showToast(`COPIED // ${val}`);
+        showToast(`[COPIED] ${val}`);
       } catch {
         showToast("Select text directly to copy");
       }
     });
   });
 
-  // 8. Contact Form Handler (Zero internal script references)
+  // 9. Contact Form Handler
   const form = document.getElementById("contact-form");
   const status = document.getElementById("form-status");
   if (form && status) {
@@ -210,12 +236,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const mailto = `mailto:contracts@bastiontechsolutions.com?subject=${encodeURIComponent(
           `[Bastion Inquiry] ${topic}`
         )}&body=${encodeURIComponent(`From: ${name}\n\n${msg}`)}`;
-        status.innerHTML = `Direct dispatch ready &mdash; <a href="${mailto}">open pre-filled email to contracts@bastiontechsolutions.com</a> (1 business day SLA).`;
-        showToast("Direct email ready — contracts@bastiontechsolutions.com");
+        status.innerHTML = `[READY] Direct dispatch &mdash; <a href="${mailto}">open pre-filled email to contracts@bastiontechsolutions.com</a> (1 business day SLA).`;
+        showToast("[READY] contracts@bastiontechsolutions.com");
         return;
       }
       e.preventDefault();
-      status.textContent = "Sending inquiry...";
+      status.textContent = "[TX] Transmitting inquiry...";
       try {
         const res = await fetch(action, {
           method: "POST",
@@ -224,13 +250,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         if (res.ok) {
           form.reset();
-          status.textContent = "Received — our contracting team responds within 1 business day.";
-          showToast("Inquiry sent");
+          status.textContent = "[OK] Received — our contracting team responds within 1 business day.";
+          showToast("[OK] Inquiry transmitted");
         } else {
-          status.textContent = "Submission error. Please email contracts@bastiontechsolutions.com directly.";
+          status.textContent = "[ERR] Submission error. Email contracts@bastiontechsolutions.com directly.";
         }
       } catch {
-        status.textContent = "Network error. Please email contracts@bastiontechsolutions.com directly.";
+        status.textContent = "[ERR] Network error. Email contracts@bastiontechsolutions.com directly.";
       }
     });
   }
