@@ -48,7 +48,17 @@
   --text-muted: #b6d4c0;
   --line: rgba(57, 255, 136, 0.16);
   --line-strong: rgba(57, 255, 136, 0.34);
-  --read-panel: rgba(9, 14, 11, 0.74);
+  --read-panel: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(16, 28, 22, 0.36) 44%,
+    rgba(10, 17, 14, 0.48) 100%
+  );
+  --glass-border-light: rgba(220, 255, 232, 0.2);
+  --glass-shadow-panel:
+    0 22px 54px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(57, 255, 136, 0.14);
   --font-display: "Share Tech Mono", "JetBrains Mono", ui-monospace, monospace;
   --font-body: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -628,7 +638,7 @@ main, .site-footer {
   position: relative;
   padding: clamp(5.5rem, 12vh, 10rem) 0;
   overflow: clip;
-  background: linear-gradient(180deg, rgba(10, 14, 12, 0.45) 0%, rgba(10, 14, 12, 0.68) 50%, rgba(10, 14, 12, 0.45) 100%);
+  background: linear-gradient(180deg, rgba(10, 14, 12, 0.14) 0%, rgba(10, 14, 12, 0.3) 50%, rgba(10, 14, 12, 0.14) 100%);
 }
 
 .watermark {
@@ -758,14 +768,14 @@ main, .site-footer {
 .numbered-list {
   list-style: none;
   margin: 0;
-  padding: 0.4rem 1.75rem;
+  padding: 0.45rem 1.85rem;
   max-width: 840px;
   background: var(--read-panel);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid var(--glass-border-light);
+  border-radius: 18px;
+  box-shadow: var(--glass-shadow-panel);
 }
 .numbered-list li {
   display: grid;
@@ -773,10 +783,11 @@ main, .site-footer {
   gap: 1rem;
   align-items: baseline;
   padding: 1.35rem 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(220, 255, 232, 0.12);
   font-size: 1.02rem;
   font-weight: 600;
   color: #ffffff;
+  text-shadow: 0 1px 6px rgba(4, 9, 6, 0.85);
   transition: color 0.25s ease, border-color 0.25s ease;
 }
 .numbered-list li:first-child { border-top: 0; }
@@ -873,13 +884,14 @@ main, .site-footer {
 .cap-panel {
   flex: 0 0 min(540px, 78vw);
   background: var(--read-panel);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--line);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid var(--glass-border-light);
   border-top: 2px solid var(--accent);
-  border-radius: 14px;
-  padding: 1.5rem 1.65rem;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 1.55rem 1.7rem;
+  box-shadow: var(--glass-shadow-panel);
+  text-shadow: 0 1px 6px rgba(4, 9, 6, 0.8);
   position: relative;
 }
 .cap-panel h3 {
@@ -915,13 +927,14 @@ main, .site-footer {
 .sector-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  border: 1px solid var(--glass-border-light);
+  border-radius: 18px;
   overflow: hidden;
   background: var(--read-panel);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  box-shadow: var(--glass-shadow-panel);
+  text-shadow: 0 1px 6px rgba(4, 9, 6, 0.8);
 }
 .sector-item {
   padding: 1.9rem 1.35rem;
@@ -949,12 +962,13 @@ main, .site-footer {
   grid-template-columns: repeat(4, 1fr);
   gap: 2rem;
   background: var(--read-panel);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid var(--glass-border-light);
+  border-radius: 18px;
   padding: 2rem 1.85rem;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+  box-shadow: var(--glass-shadow-panel);
+  text-shadow: 0 1px 6px rgba(4, 9, 6, 0.8);
 }
 .process-step h3 {
   font-family: var(--font-display);
@@ -991,12 +1005,13 @@ main, .site-footer {
 .spec-list {
   margin: 0;
   background: var(--read-panel);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 0.5rem 1.65rem;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid var(--glass-border-light);
+  border-radius: 18px;
+  padding: 0.55rem 1.75rem;
+  box-shadow: var(--glass-shadow-panel);
+  text-shadow: 0 1px 6px rgba(4, 9, 6, 0.8);
 }
 .spec-list div {
   display: grid;
@@ -1042,14 +1057,15 @@ main, .site-footer {
 
 .band-card {
   background: var(--read-panel);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--line);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid var(--glass-border-light);
   border-top: 2px solid var(--accent);
-  border-radius: 14px;
-  padding: 1.4rem 1.5rem;
+  border-radius: 18px;
+  padding: 1.45rem 1.55rem;
   margin-bottom: 1.15rem;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+  box-shadow: var(--glass-shadow-panel);
+  text-shadow: 0 1px 6px rgba(4, 9, 6, 0.8);
 }
 .band-val {
   font-family: var(--font-display);
@@ -1073,12 +1089,13 @@ main, .site-footer {
   grid-template-columns: 1fr 1fr;
   gap: 3rem;
   background: var(--read-panel);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 2.1rem 2rem;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid var(--glass-border-light);
+  border-radius: 18px;
+  padding: 2.15rem 2.1rem;
+  box-shadow: var(--glass-shadow-panel);
+  text-shadow: 0 1px 6px rgba(4, 9, 6, 0.8);
 }
 .security-cols h3 {
   font-family: var(--font-display);
@@ -1114,12 +1131,13 @@ main, .site-footer {
 .faq-list {
   max-width: 880px;
   background: var(--read-panel);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 0.25rem 1.75rem;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid var(--glass-border-light);
+  border-radius: 18px;
+  padding: 0.3rem 1.85rem;
+  box-shadow: var(--glass-shadow-panel);
+  text-shadow: 0 1px 6px rgba(4, 9, 6, 0.8);
 }
 .faq-item {
   border-bottom: 1px solid var(--line);
@@ -1168,13 +1186,13 @@ main, .site-footer {
    ========================================================================== */
 .contact-form {
   background: var(--read-panel);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--line);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid var(--glass-border-light);
   border-top: 2px solid var(--accent);
-  border-radius: 14px;
-  padding: 1.75rem;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+  border-radius: 18px;
+  padding: 1.8rem;
+  box-shadow: var(--glass-shadow-panel);
 }
 .notice-line {
   border-left: 2px solid var(--accent);
@@ -1292,13 +1310,14 @@ main, .site-footer {
 }
 .sub-card {
   background: var(--read-panel);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--line);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid var(--glass-border-light);
   border-top: 2px solid var(--accent);
-  border-radius: 14px;
-  padding: 1.65rem;
-  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.42);
+  border-radius: 18px;
+  padding: 1.7rem;
+  box-shadow: var(--glass-shadow-panel);
+  text-shadow: 0 1px 6px rgba(4, 9, 6, 0.8);
 }
 .sub-card h3 {
   font-family: var(--font-display);

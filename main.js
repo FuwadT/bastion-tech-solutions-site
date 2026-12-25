@@ -183,7 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.01, rootMargin: "140px 0px 140px 0px" }
     );
     revealEls.forEach((el) => {
       if (!el.classList.contains("in-view")) io.observe(el);
