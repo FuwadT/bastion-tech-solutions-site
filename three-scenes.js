@@ -27,7 +27,7 @@
  * - Uses IntersectionObserver to pause off-screen section canvases
  * - Graceful no-op fallback if WebGL is unavailable
  */
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+import * as THREE from "./assets/vendor/three.module.min.js";
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -147,8 +147,8 @@ function initGlobalStage() {
     beacons.push({ pivot, speed: 0.26 + i * 0.08 });
   }
 
-  // 1,050 Morphing Particles across 5 mathematical formations
-  const COUNT = 1050;
+  // Morphing particles across 5 formations (scaled down on narrow/mobile viewports)
+  const COUNT = window.innerWidth < 768 ? 380 : 880;
   const formations = Array.from({ length: 5 }, () => new Float32Array(COUNT * 3));
   const currentPos = new Float32Array(COUNT * 3);
   const colors = new Float32Array(COUNT * 3);
@@ -235,12 +235,12 @@ function initGlobalStage() {
   ptsGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
   const ptsMat = new THREE.PointsMaterial({
-    size: 0.19,
+    size: 0.105,
     map: glowSprite,
     alphaTest: 0.01,
     vertexColors: true,
     transparent: true,
-    opacity: 0.92,
+    opacity: 0.56,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
@@ -260,13 +260,12 @@ function initGlobalStage() {
   const linkLines = new THREE.LineSegments(linkGeo, linkMat);
   scene.add(linkLines);
 
-  // Per-stage camera targets & palette accents
   const STAGE_CONFIG = [
-    { name: "01 // GEODESIC SHIELD", camX: 0.0, camY: 0.35, camZ: 10.0, coreX: 2.55, coreScale: 1.0, color: 0x3b82f6 },
-    { name: "02 // TOPOLOGY MATRIX", camX: -0.9, camY: 1.25, camZ: 11.2, coreX: -3.2, coreScale: 0.72, color: 0x38bdf8 },
-    { name: "03 // COMPLIANCE HELIX", camX: 0.85, camY: 0.15, camZ: 10.6, coreX: 3.1, coreScale: 0.76, color: 0xf0b446 },
-    { name: "04 // KMP TETRAHEDRON", camX: 0.0, camY: 0.65, camZ: 9.8, coreX: 0.0, coreScale: 0.84, color: 0x60a5fa },
-    { name: "05 // COMMS UPLINK", camX: -0.35, camY: 0.2, camZ: 9.6, coreX: 2.6, coreScale: 0.82, color: 0xf0b446 },
+    { name: "01 OVERVIEW", camX: 0.0, camY: 0.35, camZ: 10.2, coreX: 2.65, coreScale: 0.96, color: 0x3b82f6 },
+    { name: "02 CAPABILITIES", camX: -0.9, camY: 1.25, camZ: 11.4, coreX: -3.2, coreScale: 0.68, color: 0x38bdf8 },
+    { name: "03 NCR & GOVCON", camX: 0.85, camY: 0.15, camZ: 10.8, coreX: 3.1, coreScale: 0.72, color: 0xf0b446 },
+    { name: "04 LEADERSHIP", camX: 0.0, camY: 0.65, camZ: 10.0, coreX: 0.0, coreScale: 0.78, color: 0x60a5fa },
+    { name: "05 CONTACT", camX: -0.35, camY: 0.2, camZ: 9.8, coreX: 2.6, coreScale: 0.78, color: 0xf0b446 },
   ];
 
   const sectionIds = ["top", "services", "govcon", "leadership", "contact"];
@@ -333,6 +332,8 @@ function initGlobalStage() {
   const clock = new THREE.Clock();
 
   function renderFrame() {
+    if (!reducedMotion) requestAnimationFrame(renderFrame);
+    if (document.hidden) return;
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.getElapsedTime();
     const prog = getStageProgress();
@@ -429,8 +430,6 @@ function initGlobalStage() {
 
     camera.lookAt(coreGroup.position.x * 0.25, 0, 0);
     renderer.render(scene, camera);
-
-    if (!reducedMotion) requestAnimationFrame(renderFrame);
   }
 
   renderFrame();
@@ -618,7 +617,7 @@ function initCapabilityHologram() {
   const clock = new THREE.Clock();
   function animate() {
     if (!reducedMotion) requestAnimationFrame(animate);
-    if (!isVisible()) return;
+    if (document.hidden || !isVisible()) return;
 
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.getElapsedTime();
@@ -797,7 +796,7 @@ function initDmvRadarScene() {
 
   function animate() {
     if (!reducedMotion) requestAnimationFrame(animate);
-    if (!isVisible()) return;
+    if (document.hidden || !isVisible()) return;
 
     const t = clock.getElapsedTime();
     sweep.rotation.y = -t * 1.25;

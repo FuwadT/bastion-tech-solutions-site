@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030914"/>
+      <stop offset="55%" stop-color="#0A1E3E"/>
+      <stop offset="100%" stop-color="#040D1B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g stroke="#38BDF8" stroke-opacity="0.08" stroke-width="1">
+    <path d="M0 105H1200M0 210H1200M0 315H1200M0 420H1200M0 525H1200"/>
+    <path d="M150 0V630M300 0V630M450 0V630M600 0V630M750 0V630M900 0V630M1050 0V630"/>
+  </g>
+  <circle cx="960" cy="315" r="190" fill="none" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="960" cy="315" r="245" fill="none" stroke="#F0B446" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 8"/>
+  <rect x="76" y="74" width="380" height="36" rx="18" fill="#0B1F3A" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="102" y="97" fill="#FCD34D" font-family="monospace" font-size="14" font-weight="700" letter-spacing="1.8">VA SMALL BUSINESS • NAICS 541513 • DMV</text>
+  <text x="76" y="215" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="58" font-weight="800">BASTION TECH</text>
+  <text x="76" y="282" fill="url(#accent)" font-family="Inter, system-ui, sans-serif" font-size="58" font-weight="800">SOLUTIONS LLC</text>
+  <text x="76" y="352" fill="#CBD5E1" font-family="Inter, system-ui, sans-serif" font-size="25">Mission-Ready Managed IT, Cloud Engineering, Cybersecurity &amp;</text>
+  <text x="76" y="388" fill="#CBD5E1" font-family="Inter, system-ui, sans-serif" font-size="25">Cleared On-Site Hardware Operations for Federal &amp; DMV Agencies.</text>
+  <rect x="76" y="455" width="1048" height="2" fill="#F0B446" fill-opacity="0.5"/>
+  <text x="76" y="505" fill="#94A3B8" font-family="monospace" font-size="18">4 U.S. CITIZEN CLEARED FOUNDING PARTNERS  •  PUBLIC TRUST THROUGH TS/SCI  •  GPC ACCEPTED</text>
+  <text x="76" y="542" fill="#38BDF8" font-family="monospace" font-size="18">bastiontechsolutions.com  |  contracts@bastiontechsolutions.com</text>
+</svg>

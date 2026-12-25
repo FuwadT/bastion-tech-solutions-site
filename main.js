@@ -122,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 5. Floating 3D Stage Telemetry Dock & Warp Triggers
+  // 5. Minimalist Section Progress Indicator
   const stageLabel = document.getElementById("stage-hud-label");
   const stageDots = Array.from(document.querySelectorAll(".stage-dot"));
   window.addEventListener("bastion:stage-change", (e) => {
@@ -134,17 +134,9 @@ document.addEventListener("DOMContentLoaded", () => {
   stageDots.forEach((dot) => {
     dot.addEventListener("click", () => {
       const target = document.querySelector(dot.dataset.jump || "#top");
-      window.dispatchEvent(new CustomEvent("bastion:warp"));
       if (target) target.scrollIntoView({ behavior: "smooth" });
     });
   });
-
-  const fireWarp = () => {
-    window.dispatchEvent(new CustomEvent("bastion:warp"));
-    showToast("3D Tactical Field Pulse triggered");
-  };
-  document.getElementById("hero-warp-btn")?.addEventListener("click", fireWarp);
-  document.getElementById("hud-warp-btn")?.addEventListener("click", fireWarp);
 
   // 6. Interactive 3D Capability Hologram Explorer
   const SERVICE_DATA = {
@@ -320,9 +312,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const action = form.getAttribute("action") || "";
       if (!action || action.includes("INSERT_FORM_ENDPOINT")) {
         e.preventDefault();
-        status.textContent =
-          "Staging preview active — email contracts@bastiontechsolutions.com directly or attach a Formspree ID via publish_govcon_data.py.";
-        showToast("Staging mode: email contracts@bastiontechsolutions.com");
+        const topic = form.querySelector("[name='topic']")?.value || "GovCon Inquiry";
+        const name = form.querySelector("[name='name']")?.value || "";
+        const msg = form.querySelector("[name='message']")?.value || "";
+        const mailto = `mailto:contracts@bastiontechsolutions.com?subject=${encodeURIComponent(
+          `[Bastion Web Inquiry] ${topic}`
+        )}&body=${encodeURIComponent(`From: ${name}\n\n${msg}`)}`;
+        status.innerHTML = `Direct dispatch ready — <a href="${mailto}" style="color:var(--cyan-400); text-decoration:underline;">open pre-filled email to contracts@bastiontechsolutions.com</a> (1 business day SLA).`;
+        showToast("Direct email link ready — contracts@bastiontechsolutions.com");
         return;
       }
       e.preventDefault();

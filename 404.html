@@ -4,30 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Not Found | Bastion Tech Solutions LLC</title>
+  <meta name="description" content="Requested page not found on Bastion Tech Solutions LLC." />
   <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <canvas id="stage-canvas" aria-hidden="true"></canvas>
   <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand-link" href="index.html">
         <img src="assets/logo-mark.svg" alt="" width="40" height="40">
-        <span>Bastion Tech Solutions LLC</span>
+        <span>
+          <span class="brand-main">BASTION</span>
+          <span class="brand-sub">Tech Solutions LLC</span>
+        </span>
       </a>
     </div>
   </header>
   <main id="main-content" class="section">
-    <div class="container" style="max-width:640px; text-align:center; padding:3rem 1rem;">
+    <div class="container" style="max-width:640px; text-align:center; padding:4rem 1rem;">
       <span class="badge mono">HTTP 404</span>
-      <h1 style="color:var(--brand-navy);">Page Not Found</h1>
-      <p style="color:var(--ink-muted);">The requested page could not be located. Visit our GovCon profile or download our 1-page Capability Statement below.</p>
-      <div class="btn-group" style="justify-content:center; margin-top:1.5rem;">
+      <h1 style="color:var(--ink-100); margin:1rem 0 0.75rem;">Page Not Found</h1>
+      <p style="color:var(--ink-300);">The requested page could not be located. Visit our GovCon profile or download our 1-page Capability Statement below.</p>
+      <div class="btn-group" style="justify-content:center; margin-top:1.75rem;">
         <a class="btn btn-primary" href="index.html">Return Home</a>
-        <a class="btn btn-outline-dark" href="govcon.html">GovCon Profile</a>
+        <a class="btn btn-secondary" href="govcon.html">GovCon Profile</a>
       </div>
     </div>
   </main>
+  <script type="module" src="three-scenes.js"></script>
 </body>
 </html>

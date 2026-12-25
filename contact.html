@@ -4,10 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact | Bastion Tech Solutions LLC</title>
+  <meta name="description" content="Contact Bastion Tech Solutions LLC for federal RFQs, GPC micro-purchase quotes, Sources Sought responses, or cleared DMV prime subcontracting." />
   <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <canvas id="stage-canvas" aria-hidden="true"></canvas>
   <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
@@ -40,7 +42,7 @@
     <section class="section">
       <div class="container form-grid">
         <form id="contact-form" action="https://formspree.io/f/[INSERT_FORM_ENDPOINT]" method="POST" class="card">
-          <h2 style="margin-top:0; color:var(--brand-navy);">Send a Message</h2>
+          <h2 style="margin-top:0; color:var(--ink-100);">Send a Message</h2>
           <div class="callout callout-warn" role="note">
             <strong>Security Notice:</strong> Do not submit Controlled Unclassified Information (CUI), classified details, or sensitive PII through this public web form.
           </div>
@@ -78,11 +80,11 @@
           <p><strong>Contracts &amp; RFQs:</strong><br><a href="mailto:contracts@bastiontechsolutions.com">contracts@bastiontechsolutions.com</a></p>
           <p><strong>Prime Teaming &amp; Capture:</strong><br><a href="mailto:capture@bastiontechsolutions.com">capture@bastiontechsolutions.com</a></p>
           <p><strong>Billing &amp; GPC Orders:</strong><br><a href="mailto:billing@bastiontechsolutions.com">billing@bastiontechsolutions.com</a></p>
-          <p><strong>Headquarters:</strong><br>[INSERT_CITY], Virginia (National Capital Region)</p>
-          <hr style="border:0; border-top:1px solid var(--border-subtle); margin:1.25rem 0;">
+          <p><strong>Headquarters:</strong><br>Northern Virginia (National Capital Region)</p>
+          <hr style="border:0; border-top:1px solid var(--glass-border); margin:1.25rem 0;">
           <p class="mono" style="font-size:0.85rem; margin-bottom:0;">
-            UEI: [INSERT_UEI]<br>
-            CAGE: [INSERT_CAGE]<br>
+            UEI: Pending SAM.gov Issuance<br>
+            CAGE: Pending CAGE Assignment<br>
             Primary NAICS: 541513
           </p>
         </aside>
@@ -92,10 +94,11 @@
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div><strong>Bastion Tech Solutions LLC</strong> &bull; [INSERT_CITY], Virginia</div>
+      <div><strong>Bastion Tech Solutions LLC</strong> &bull; Northern Virginia (National Capital Region)</div>
       <div><a href="govcon.html">GovCon Profile</a> &bull; <a href="assets/capability-statement.pdf" download>Capability Statement (PDF)</a></div>
     </div>
   </footer>
   <script src="main.js" defer></script>
+  <script type="module" src="three-scenes.js"></script>
 </body>
 </html>
