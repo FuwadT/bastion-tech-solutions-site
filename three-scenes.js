@@ -305,12 +305,12 @@ function initCyberGlobe() {
 
   // Scroll keyframes: [scrollRatio, x, y, scale, emissiveIntensity]
   const KEYS = [
-    [0.0, 1.35, -0.35, 1.08, 0.85],  // Hero: right-offset showing North America / DMV
-    [0.16, 0.08, -0.05, 1.16, 1.35], // Who We Serve: centered + bright phosphor matrix
-    [0.36, 0.1, -0.45, 1.04, 0.82],  // What We Deliver: tucked beneath horizontal panels
-    [0.58, -1.32, 0.04, 0.98, 1.15], // Sectors & Process: left-offset
-    [0.78, 1.22, -0.08, 1.02, 0.85], // GovCon & Security: right-offset
-    [1.0, 0.88, -0.3, 1.1, 1.25],    // Contact: glowing global uplink
+    [0.0, 1.35, -0.35, 1.08, 0.68],  // Hero: right-offset showing North America / DMV
+    [0.16, 0.12, -0.05, 1.14, 0.92], // Who We Serve: subtle balanced contrast behind frosted list
+    [0.36, 0.1, -0.45, 1.04, 0.65],  // What We Deliver: tucked beneath frosted horizontal panels
+    [0.58, -1.32, 0.04, 0.98, 0.82], // Sectors & Process: left-offset
+    [0.78, 1.22, -0.08, 1.02, 0.68], // GovCon & Security: right-offset
+    [1.0, 0.88, -0.3, 1.1, 0.9],     // Contact: glowing global uplink
   ];
 
   function sampleKeyframes(r) {
