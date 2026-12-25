@@ -37,10 +37,7 @@ body {
   line-height: 1.62;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  opacity: 0;
-  transition: opacity 0.45s var(--ease-out-expo);
 }
-body.page-ready { opacity: 1; }
 
 .mono, code {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -709,14 +706,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .site-footer a { color: var(--blue-200); text-decoration: none; transition: color 0.15s ease; }
 .site-footer a:hover { color: #FFFFFF; text-decoration: underline; }
 
-/* Seamless Scroll Reveal System */
+/* Progressive-Enhancement Seamless Scroll Reveal (100% visible without JS or above the fold) */
 .reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
   transition-delay: var(--delay, 0ms);
 }
-.reveal.in-view {
+html.js-anim .reveal:not(.in-view) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+html.js-anim .reveal.in-view {
   opacity: 1;
   transform: translateY(0);
 }

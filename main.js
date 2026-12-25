@@ -1,7 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Smooth page fade-in
-  requestAnimationFrame(() => document.body.classList.add("page-ready"));
-
   // Top scroll progress bar + sticky header glass elevation
   const progressBar = document.querySelector(".scroll-progress");
   const header = document.querySelector(".site-header");
@@ -35,9 +32,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Seamless Scroll-Reveal IntersectionObserver with staggered delays
+  // Progressive-enhancement Scroll-Reveal: elements already in viewport stay immediately visible;
+  // only below-the-fold sections animate smoothly into view as the user scrolls.
   const revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && revealEls.length) {
+    revealEls.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.98) {
+        el.classList.add("in-view");
+      }
+    });
+    document.documentElement.classList.add("js-anim");
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -47,9 +52,11 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
     );
-    revealEls.forEach((el) => io.observe(el));
+    revealEls.forEach((el) => {
+      if (!el.classList.contains("in-view")) io.observe(el);
+    });
   } else {
     revealEls.forEach((el) => el.classList.add("in-view"));
   }
